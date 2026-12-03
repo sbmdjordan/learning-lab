@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Admin — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">INTERNAL</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Admin Dashboard</h1>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 8px 0 0;">{{ total_users }} registered user{{ 's' if total_users != 1 else '' }}</p>
+    </div>
+
+    <!-- Summary cards -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="bevel bevel-crystal" style="padding: 14px;">
+            <div class="hud-num" style="font-size: 28px; color: var(--crystal);">{{ total_users }}</div>
+            <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 6px 0 0;">TOTAL USERS</p>
+        </div>
+        <div class="bevel bevel-gold" style="padding: 14px;">
+            <div class="hud-num" style="font-size: 28px; color: var(--gold);">{{ ever_active }}</div>
+            <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 6px 0 0;">COMPLETED 1+ SESSION</p>
+        </div>
+        <div class="bevel bevel-jungle" style="padding: 14px;">
+            <div class="hud-num" style="font-size: 28px; color: var(--moss-2);">{{ active_this_week }}</div>
+            <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 6px 0 0;">ACTIVE LAST 7 DAYS</p>
+        </div>
+        <div class="bevel bevel-ember" style="padding: 14px;">
+            <div class="hud-num" style="font-size: 28px; color: var(--ember);">{{ user_stats | sum(attribute='completed_sessions') }}</div>
+            <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 6px 0 0;">TOTAL SESSIONS</p>
+        </div>
+    </div>
+
+    <!-- User table -->
+    <div class="bevel" style="padding: 0; overflow: hidden;">
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                <thead>
+                    <tr style="background: rgba(0,0,0,0.30);">
+                        <th class="font-label" style="text-align: left; padding: 10px 12px; font-size: 9px; color: var(--bone-dim);">User</th>
+                        <th class="font-label" style="text-align: left; padding: 10px 6px; font-size: 9px; color: var(--bone-dim);">Joined</th>
+                        <th class="font-label" style="text-align: center; padding: 10px 6px; font-size: 9px; color: var(--bone-dim);">Sess.</th>
+                        <th class="font-label" style="text-align: center; padding: 10px 6px; font-size: 9px; color: var(--bone-dim);">Mast.</th>
+                        <th class="font-label" style="text-align: center; padding: 10px 6px; font-size: 9px; color: var(--bone-dim);">Learn.</th>
+                        <th class="font-label" style="text-align: center; padding: 10px 6px; font-size: 9px; color: var(--bone-dim);">Days</th>
+                        <th class="font-label" style="text-align: center; padding: 10px 6px; font-size: 9px; color: var(--bone-dim);">Avg</th>
+                        <th class="font-label" style="text-align: left; padding: 10px 12px; font-size: 9px; color: var(--bone-dim);">Last Active</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in user_stats %}
+                    <tr style="border-top: 1px solid rgba(0,0,0,0.30);">
+                        <td style="padding: 10px 12px;">
+                            <div style="font-weight: 600; color: var(--bone);">{{ s.user.display_name }}{% if s.user.is_admin %} <span class="font-label" style="font-size: 9px; color: var(--gold);">(ADMIN)</span>{% endif %}</div>
+                            <div style="font-size: 11px; color: var(--bone-dim);">{{ s.user.email }}</div>
+                        </td>
+                        <td style="padding: 10px 6px; color: var(--bone-dim); font-size: 12px;">{{ s.user.created_at.strftime('%b %d, %Y') }}</td>
+                        <td style="padding: 10px 6px; text-align: center;"><span class="hud-num hud-num-sm" style="font-size: 18px; color: var(--crystal);">{{ s.completed_sessions }}</span></td>
+                        <td style="padding: 10px 6px; text-align: center;"><span class="hud-num hud-num-sm" style="font-size: 18px; color: var(--gold);">{{ s.mastered }}</span></td>
+                        <td style="padding: 10px 6px; text-align: center;"><span class="hud-num hud-num-sm" style="font-size: 18px; color: var(--ember);">{{ s.learning }}</span></td>
+                        <td style="padding: 10px 6px; text-align: center; color: var(--bone);">{{ s.study_days }}</td>
+                        <td style="padding: 10px 6px; text-align: center;">
+                            {% if s.avg_score %}
+                            <span class="hud-num hud-num-sm" style="font-size: 18px; color: {% if s.avg_score >= 80 %}var(--gold){% elif s.avg_score >= 60 %}var(--ember){% else %}#ff7676{% endif %};">{{ s.avg_score }}%</span>
+                            {% else %}
+                            <span style="color: var(--bone-dim);">—</span>
+                            {% endif %}
+                        </td>
+                        <td style="padding: 10px 12px; color: var(--bone-dim); font-size: 12px;">
+                            {% if s.last_active %}{{ s.last_active.strftime('%b %d, %Y') }}{% else %}<span style="color: rgba(184,168,122,0.4);">Never</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

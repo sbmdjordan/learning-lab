@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Activity: {{ concept.name }} — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 16px;">
+    <!-- Progress bar -->
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="display: flex; gap: 3px; flex: 1;">
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: linear-gradient(180deg, var(--gold) 0%, #7a4a00 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: linear-gradient(180deg, var(--gold) 0%, #7a4a00 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: var(--abyss-3);"></div>
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: var(--abyss-3);"></div>
+        </div>
+        <span class="hud-num" style="font-size: 10px; color: var(--gold);">2 / 4</span>
+    </div>
+
+    <!-- Header -->
+    <div>
+        <a href="/learn/{{ concept.id }}/session/{{ session_id }}/theory" class="font-label" style="font-size: 10px; color: var(--mist); text-decoration: none;">◂ Back to theory</a>
+        <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 10px 0 4px;">{{ concept.discipline.name | upper }}</p>
+        <h1 class="font-display" style="font-size: 32px; color: var(--bone); margin: 0; line-height: 1.05; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">{{ concept.name }}</h1>
+        <p class="font-label" style="font-size: 10px; color: var(--gold); margin: 10px 0 0;">STEP 2 · APPLY THE CONCEPT</p>
+    </div>
+
+    <!-- Activity (loaded via HTMX) -->
+    <div id="activity-container"
+         hx-get="/learn/{{ concept.id }}/session/{{ session_id }}/activity/generate"
+         hx-trigger="load"
+         hx-swap="innerHTML">
+        <div class="bevel" style="padding: 18px;">
+            <div class="loading-pulse font-label" style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--bone-dim);">
+                <span>Generating activity…</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

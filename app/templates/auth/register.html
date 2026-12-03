@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — Learning Lab{% endblock %}
+{% block content %}
+<div style="max-width: 360px; margin: 24px auto 0; text-align: center;">
+    <div class="flicker" style="display: inline-block; margin-bottom: 14px;">
+        {{ icons.icon('spark', size=88, tone='gold') }}
+    </div>
+    <h1 class="font-display" style="font-size: 44px; color: var(--gold); text-shadow: 0 3px 7px rgba(0,0,0,0.45); margin: 0; line-height: 1;">LEARNING LAB</h1>
+    <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin-top: 10px;">Create your account</p>
+</div>
+
+<div class="bevel" style="max-width: 360px; margin: 22px auto 0; padding: 18px;">
+    {% if error %}
+    <div class="bevel bevel-ember" style="margin-bottom: 14px; padding: 10px 12px;">
+        <p style="font-size: 13px; color: #ffd6c8; margin: 0;">{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <form method="POST" action="/register" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+            <label for="display_name" class="font-label" style="display: block; font-size: 10px; color: var(--gold); margin-bottom: 6px;">Name</label>
+            <input type="text" name="display_name" id="display_name" required autocomplete="name" class="input">
+        </div>
+        <div>
+            <label for="email" class="font-label" style="display: block; font-size: 10px; color: var(--gold); margin-bottom: 6px;">Email</label>
+            <input type="email" name="email" id="email" required autocomplete="email" class="input">
+        </div>
+        <div>
+            <label for="password" class="font-label" style="display: block; font-size: 10px; color: var(--gold); margin-bottom: 6px;">Password</label>
+            <input type="password" name="password" id="password" required minlength="8" autocomplete="new-password" class="input">
+            <p style="font-size: 11px; color: var(--bone-dim); margin: 6px 0 0;">At least 8 characters</p>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top: 4px;">Create Account</button>
+    </form>
+</div>
+
+<p style="text-align: center; font-size: 13px; color: var(--bone-dim); margin: 18px 0 0;">
+    Already have an account? <a href="/login" style="color: var(--gold); text-decoration: none; font-weight: 600;">Log in</a>
+</p>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Trophies — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">ACHIEVEMENTS</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Trophies</h1>
+    </div>
+
+    <!-- Top counter card -->
+    <div class="bevel bevel-gold" style="padding: 18px;">
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0;">TROPHIES COLLECTED</p>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px;">
+            <div class="hud-num" style="font-size: 44px; color: var(--gold);">{{ earned_count }}</div>
+            <div class="hud-num hud-num-sm" style="font-size: 24px; color: var(--bone-dim);">/ {{ trophies|length }}</div>
+        </div>
+        {% if trophies|length > 0 %}
+        <div class="gembar gold" style="margin-top: 12px;">
+            {% set filled = ((earned_count / trophies|length) * 20) | round(0) | int %}
+            {% for i in range(20) %}
+            <i class="{% if i < filled %}on{% endif %}"></i>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+        {% for t in trophies %}
+        <div class="bevel{% if t.earned %} bevel-gold{% endif %}" style="padding: 12px; text-align: center; {% if not t.earned %}opacity: 0.55;{% endif %}">
+            <div style="font-size: 32px; line-height: 1;">{% if t.earned %}{{ t.icon }}{% else %}🔒{% endif %}</div>
+            <div class="font-pixel" style="font-size: 10px; color: {% if t.earned %}var(--gold){% else %}var(--bone-dim){% endif %}; margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">{{ t.name | upper }}</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">{{ t.desc }}</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if earned_count == 0 %}
+    <div style="text-align: center; padding: 8px 0 24px;">
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 0;">Complete sessions and master concepts to earn trophies.</p>
+        <a href="/" class="btn btn-primary" style="margin-top: 14px;">Start Learning</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

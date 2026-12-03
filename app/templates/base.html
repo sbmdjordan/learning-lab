@@ -1,0 +1,194 @@
+{% import 'components/icons.html' as icons %}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Learning Lab{% endblock %}</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/static/learning-lab-logo.png">
+    <link rel="apple-touch-icon" href="/static/icon-v3-512.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Learning Lab">
+    <meta name="theme-color" content="#06182e">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js');
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/learning-lab-design.css?v=6">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: inline-block; }
+        .htmx-request.htmx-indicator { display: inline-block; }
+        [x-cloak] { display: none !important; }
+        @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+        .loading-pulse { animation: pulse-slow 1.5s ease-in-out infinite; }
+
+        /* Theory content (AI-generated prose) stays light-on-dark for legibility.
+           Lives inside a .bevel card on theory screens, NOT inside a .scroll parchment. */
+        .theory-content h2 { font-family: 'Baloo 2', 'Outfit', sans-serif; font-weight: 700; font-size: 23px; color: var(--gold); margin: 4px 0 8px; letter-spacing: 0; }
+        .theory-content h3 { font-family: 'Baloo 2', 'Outfit', sans-serif; font-weight: 700; font-size: 19px; color: var(--gold); margin: 16px 0 4px; letter-spacing: 0; }
+        .theory-content p  { margin-bottom: 10px; line-height: 1.65; font-size: 15px; color: var(--bone); }
+        .theory-content ul, .theory-content ol { margin: 0 0 10px; padding-left: 20px; font-size: 15px; color: var(--bone); }
+        .theory-content li { margin: 0 0 4px; }
+        .theory-content strong { color: #fffbe6; font-weight: 600; }
+        .theory-content blockquote { border-left: 3px solid var(--ember); padding: 6px 12px; margin: 12px 0; color: var(--bone-dim); font-style: italic; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // PS2-era gem palette
+                        abyss:   { DEFAULT: '#06182e', 2: '#0b2138', 3: '#123150', 4: '#1d456b' },
+                        jungle:  { DEFAULT: '#113a1e', 2: '#1c5430' },
+                        moss:    { DEFAULT: '#3aa84e', 2: '#6fe98a' },
+                        gold:    { DEFAULT: '#ffc23c', dk: '#b27d14' },
+                        ember:   { DEFAULT: '#ff6a3d', dk: '#aa3a1c' },
+                        crystal: { DEFAULT: '#74ecff', dk: '#1d7d97' },
+                        rose:    '#ff6e98',
+                        bone:    { DEFAULT: '#f3edda', dim: '#9fb0c4' },
+                        mist:    '#7e94ad',
+                        shadow:  '#03101f',
+                    },
+                    fontFamily: {
+                        pixel:   ['Outfit', 'system-ui', 'sans-serif'],
+                        display: ['Baloo 2', 'Outfit', 'system-ui', 'sans-serif'],
+                        sans:    ['Outfit', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: { bevel: '16px' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full text-bone bg-horizon" data-loudness="standard" hx-boost="true">
+    <!-- Ambient world layer — fixed to viewport, behind everything (z-index: -1).
+         .scanlines paints the biome light washes + bloom + vignette; biome baked to jungle. -->
+    <div class="bg-horizon-layer scanlines" data-biome="jungle" aria-hidden="true"></div>
+
+    <!-- Top bar -->
+    <nav style="background: var(--tab-bg); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid var(--hair); box-shadow: 0 8px 24px -12px rgba(0,0,0,0.6); position: sticky; top: 0; z-index: 50;">
+        <div style="max-width: 640px; margin: 0 auto; padding: 0 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 48px;">
+                <a href="/" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    {{ icons.icon('spark', size=20, tone='gold') }}
+                    <span class="font-pixel" style="font-size: 11px; color: var(--gold); text-shadow: 0 1px 3px rgba(0,0,0,0.40); letter-spacing: 0.08em;">LEARNING LAB</span>
+                </a>
+                {% if user %}
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="font-pixel" style="font-size: 10px; color: var(--bone-dim);">{{ user.display_name | upper }}</span>
+                    <a href="/logout" class="font-label" style="font-size: 10px; color: var(--mist); text-decoration: none;">Logout</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main style="max-width: 640px; margin: 0 auto; padding: 16px 16px 88px; position: relative; z-index: 1;">
+        {% block content %}{% endblock %}
+
+        {% if user %}
+        <div style="margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+            <button onclick="window.dispatchEvent(new CustomEvent('open-tutorial'))"
+                    class="font-label"
+                    style="font-size: 10px; color: var(--mist); background: none; border: none; cursor: pointer;">
+                Need help? View tutorial
+            </button>
+            {% if user.is_admin %}
+            <a href="/admin" class="font-label" style="font-size: 10px; color: var(--mist); text-decoration: none;">Admin</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+
+    <!-- Bottom tab bar -->
+    {% if user %}
+    <nav class="tabbar">
+        <a href="/" class="tab {% if active_nav == 'dashboard' %}active{% endif %}">
+            {{ icons.icon('home', size=22, tone=(active_nav == 'dashboard') and 'gold' or 'bone') }}
+            <span>Home</span>
+        </a>
+        <a href="/browse" class="tab {% if active_nav == 'browse' %}active{% endif %}">
+            {{ icons.icon('search', size=22, tone=(active_nav == 'browse') and 'gold' or 'bone') }}
+            <span>Browse</span>
+        </a>
+        <a href="/playbook" hx-boost="false" class="tab {% if active_nav == 'playbook' %}active{% endif %}">
+            {{ icons.icon('book', size=22, tone=(active_nav == 'playbook') and 'gold' or 'bone') }}
+            <span>Playbook</span>
+        </a>
+        <a href="/trophies" class="tab {% if active_nav == 'trophies' %}active{% endif %}">
+            {{ icons.icon('trophy', size=22, tone=(active_nav == 'trophies') and 'gold' or 'bone') }}
+            <span>Trophies</span>
+        </a>
+        <a href="/leaderboard" class="tab {% if active_nav == 'leaderboard' %}active{% endif %}">
+            {{ icons.icon('chart', size=22, tone=(active_nav == 'leaderboard') and 'gold' or 'bone') }}
+            <span>Ranks</span>
+        </a>
+    </nav>
+
+    <!-- Tutorial overlay -->
+    {% include "components/tutorial.html" %}
+    {% endif %}
+
+    <!-- Push notification setup -->
+    <script>
+    (async function() {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const reg = await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+
+      if (sub) {
+        const payload = sub.toJSON();
+        payload.timezone = tz;
+        await fetch('/api/push/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return;
+      }
+
+      setTimeout(async () => {
+        const perm = await Notification.requestPermission();
+        if (perm !== 'granted') return;
+
+        const resp = await fetch('/api/vapid-public-key');
+        if (!resp.ok) return;
+        const { publicKey } = await resp.json();
+
+        const padding = '='.repeat((4 - publicKey.length % 4) % 4);
+        const raw = atob(publicKey.replace(/-/g, '+').replace(/_/g, '/') + padding);
+        const key = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) key[i] = raw.charCodeAt(i);
+
+        sub = await reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: key
+        });
+
+        const payload = sub.toJSON();
+        payload.timezone = tz;
+        await fetch('/api/push/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }, 3000);
+    })();
+    </script>
+</body>
+</html>

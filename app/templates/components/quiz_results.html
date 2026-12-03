@@ -1,0 +1,63 @@
+<div style="display: flex; flex-direction: column; gap: 14px;">
+    <!-- Score banner -->
+    <div class="bevel bevel-gold" style="padding: 22px; text-align: center;">
+        {% set s = score | round(0) | int %}
+        <div class="hud-num" style="font-size: 44px; color: {% if s >= 80 %}var(--gold){% elif s >= 60 %}var(--ember){% else %}#ff7676{% endif %}; text-shadow: 0 3px 7px rgba(0,0,0,0.45); line-height: 1;">{{ s }}%</div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 10px 0 0;">{{ correct }} of {{ total }} CORRECT</p>
+    </div>
+
+    <!-- Question review -->
+    {% for q in questions %}
+    <div class="bevel" style="padding: 14px;">
+        {% set user_answer = answers.get(loop.index0 | string, '') %}
+        {% set is_correct = (
+            (q.type == 'multiple_choice' and user_answer == (q.correct_index | string)) or
+            (q.type == 'true_false' and user_answer == (q.correct_answer | string | lower)) or
+            (q.type == 'short_text' and short_text_evals.get(loop.index0 | string, {}).get('correct'))
+        ) %}
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px;">
+            {% if is_correct %}
+            <span style="color: var(--moss-2); font-size: 18px; line-height: 1; flex-shrink: 0;">✓</span>
+            {% else %}
+            <span style="color: #ff7676; font-size: 18px; line-height: 1; flex-shrink: 0;">✗</span>
+            {% endif %}
+            <p style="font-size: 14px; color: var(--bone); font-weight: 600; margin: 0; line-height: 1.45;">{{ q.question }}</p>
+        </div>
+
+        {% if q.type == 'multiple_choice' %}
+        <div style="margin-left: 28px; font-size: 13px; display: flex; flex-direction: column; gap: 4px;">
+            <p style="color: var(--moss-2); margin: 0;">Correct: {{ q.options[q.correct_index] }}</p>
+            {% if user_answer != (q.correct_index | string) and user_answer %}
+            <p style="color: #ff9090; margin: 0;">Your answer: {{ q.options[user_answer | int] }}</p>
+            {% endif %}
+        </div>
+        {% elif q.type == 'true_false' %}
+        <div style="margin-left: 28px; font-size: 13px;">
+            <p style="color: var(--moss-2); margin: 0;">Correct: {{ q.correct_answer }}</p>
+        </div>
+        {% elif q.type == 'short_text' %}
+        {% set eval = short_text_evals.get(loop.index0 | string, {}) %}
+        <div style="margin-left: 28px; font-size: 13px; display: flex; flex-direction: column; gap: 4px;">
+            {% if user_answer %}
+            <p style="color: var(--bone); margin: 0;">Your answer: {{ user_answer }}</p>
+            {% endif %}
+            {% if q.model_answer %}
+            <p style="color: var(--moss-2); margin: 0;">Model answer: {{ q.model_answer }}</p>
+            {% endif %}
+            {% if eval.feedback %}
+            <p style="font-size: 12px; color: var(--bone-dim); margin: 0;">{{ eval.feedback }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if q.explanation and q.type != 'short_text' %}
+        <p style="margin-left: 28px; font-size: 12px; color: var(--bone-dim); margin-top: 6px; line-height: 1.5;">{{ q.explanation }}</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <!-- Next button -->
+    <div style="display: flex; justify-content: flex-end;">
+        <a href="/learn/{{ concept.id }}/session/{{ session_id }}/teachback" class="btn btn-primary">Next: Teach-Back ▸</a>
+    </div>
+</div>

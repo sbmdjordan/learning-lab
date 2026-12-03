@@ -1,0 +1,24 @@
+<div class="bevel" style="padding: 18px;">
+    <p class="font-label" style="font-size: 10px; color: var(--crystal); margin: 0 0 12px;">◆ THE PROMPT — {{ activity.title }}</p>
+
+    <div style="white-space: pre-line; font-size: 14px; color: var(--bone); line-height: 1.6; margin-bottom: 16px;">{{ activity.prompt }}</div>
+
+    <form hx-post="/learn/{{ concept.id }}/session/{{ session_id }}/activity/submit"
+          hx-target="#activity-container"
+          hx-swap="innerHTML"
+          hx-indicator="#activity-loading">
+        <input type="hidden" name="attempt_id" value="{{ attempt_id }}">
+        <textarea name="response"
+                  rows="6"
+                  required
+                  placeholder="Type or use your keyboard's mic to speak your answer…"
+                  class="input textarea"></textarea>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 14px; gap: 10px;">
+            <div id="activity-loading" class="htmx-indicator font-label" style="font-size: 10px; color: var(--bone-dim);">
+                Evaluating your response…
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Response ▸</button>
+        </div>
+    </form>
+</div>

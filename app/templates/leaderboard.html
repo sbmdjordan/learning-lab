@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">HIGH SCORES</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Leaderboard</h1>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 8px 0 0;">See how you stack up</p>
+    </div>
+
+    {% if rows %}
+    {% if rows|length >= 3 %}
+    <!-- Podium -->
+    <div style="display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end;">
+        {% set podium_order = [rows[1], rows[0], rows[2]] %}
+        {% set podium_medals = ['🥈', '🥇', '🥉'] %}
+        {% for row in podium_order %}
+        <div class="bevel{% if loop.index == 2 %} bevel-gold{% endif %}" style="padding: 12px 8px; text-align: center;">
+            <div style="font-size: 28px; line-height: 1;">{{ podium_medals[loop.index0] }}</div>
+            <p class="font-pixel" style="font-size: 11px; color: var(--bone); margin: 8px 0 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); word-break: break-word; line-height: 1.2;">{{ row.display_name | upper }}</p>
+            <p class="font-label" style="font-size: 8px; color: var(--bone-dim); margin: 0;">×{{ row.mastered }} MASTERED</p>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Full table -->
+    <div class="bevel" style="padding: 0; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: rgba(0,0,0,0.30);">
+                    <th class="font-label" style="padding: 10px 6px 10px 12px; text-align: left; font-size: 9px; color: var(--bone-dim); width: 36px;">#</th>
+                    <th class="font-label" style="padding: 10px 6px; text-align: left; font-size: 9px; color: var(--bone-dim);">Name</th>
+                    <th class="font-label" style="padding: 10px 6px; text-align: center; font-size: 9px; color: var(--bone-dim); white-space: nowrap;">Mast.</th>
+                    <th class="font-label" style="padding: 10px 6px; text-align: center; font-size: 9px; color: var(--bone-dim); white-space: nowrap;">Runs</th>
+                    <th class="font-label" style="padding: 10px 12px 10px 6px; text-align: center; font-size: 9px; color: var(--bone-dim); white-space: nowrap;">Avg</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr style="border-top: 1px solid rgba(0,0,0,0.30); {% if row.user_id == user.id %}background: rgba(245,179,36,0.10);{% endif %}">
+                    <td style="padding: 10px 6px 10px 12px; font-size: 13px;">
+                        {% if row.rank == 1 %}🥇{% elif row.rank == 2 %}🥈{% elif row.rank == 3 %}🥉{% else %}<span class="hud-num hud-num-sm" style="font-size: 18px; color: var(--bone-dim);">{{ row.rank }}</span>{% endif %}
+                    </td>
+                    <td style="padding: 10px 6px;">
+                        <span style="font-size: 14px; font-weight: 600; color: {% if row.user_id == user.id %}var(--gold){% else %}var(--bone){% endif %};">{{ row.display_name }}{% if row.user_id == user.id %} <span class="font-label" style="font-size: 9px; color: var(--gold);">(YOU)</span>{% endif %}</span>
+                    </td>
+                    <td style="padding: 10px 6px; text-align: center;">
+                        <span class="hud-num hud-num-sm" style="font-size: 20px; color: var(--bone);">{{ row.mastered }}</span>
+                    </td>
+                    <td style="padding: 10px 6px; text-align: center;">
+                        <span class="hud-num hud-num-sm" style="font-size: 20px; color: var(--bone);">{{ row.sessions }}</span>
+                    </td>
+                    <td style="padding: 10px 12px 10px 6px; text-align: center;">
+                        <span class="hud-num hud-num-sm" style="font-size: 20px; color: var(--gold);">{{ row.avg_score }}%</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 40px 0;">
+        {{ icons.icon('trophy', size=64, tone='gold') }}
+        <h2 class="font-display" style="font-size: 22px; color: var(--bone); margin: 12px 0 4px;">No entries yet</h2>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 0;">Complete a session to appear on the leaderboard.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

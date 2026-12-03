@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <!-- Header -->
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">TODAY</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Today's Study Plan</h1>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 8px 0 0;">Your daily mental models practice</p>
+    </div>
+
+    <!-- Streak banner -->
+    {% if streak > 0 %}
+    <div class="bevel bevel-ember" style="padding: 14px; display: flex; align-items: center; gap: 14px;">
+        {{ icons.icon('flame', size=56, tone='ember') }}
+        <div>
+            <p class="font-label" style="font-size: 10px; color: var(--ember); margin: 0;">STREAK</p>
+            <div class="font-display" style="font-size: 32px; color: var(--bone); line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">{{ streak }} day{{ 's' if streak != 1 }}</div>
+            <p style="font-size: 12px; color: var(--bone-dim); margin: 4px 0 0;">Keep your streak alive — study today!</p>
+        </div>
+    </div>
+    {% else %}
+    <a href="{% if new_concepts %}/learn/{{ new_concepts[0].id }}/start{% else %}/browse{% endif %}"
+       class="bevel bevel-ember" style="padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-decoration: none;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+            {{ icons.icon('flame', size=48, tone='ember') }}
+            <div>
+                <div class="font-display" style="font-size: 22px; color: var(--bone); line-height: 1;">Start a streak!</div>
+                <p style="font-size: 12px; color: var(--bone-dim); margin: 4px 0 0;">Tap here to begin your first session</p>
+            </div>
+        </div>
+        <span style="color: var(--ember); font-size: 18px;">▸</span>
+    </a>
+    {% endif %}
+
+    <!-- Active Challenge -->
+    {% if active_challenge %}
+    <div class="bevel bevel-jungle" style="padding: 14px;" x-data="{ dismissed: false }" x-show="!dismissed">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+            <div style="display: flex; align-items: flex-start; gap: 12px;">
+                {{ icons.icon('scroll', size=36, tone='jungle') }}
+                <div>
+                    <p class="font-label" style="font-size: 10px; color: var(--moss-2); margin: 0;">ACTIVE CHALLENGE</p>
+                    <p style="font-size: 14px; color: var(--bone); margin: 4px 0 0; line-height: 1.5;">{{ active_challenge.challenge_text }}</p>
+                    <p style="font-size: 11px; color: var(--bone-dim); margin: 6px 0 0;">{{ active_challenge.concept.name }}</p>
+                </div>
+            </div>
+            <button @click="fetch('/api/challenge/complete/{{ active_challenge.id }}', {method:'POST'}).then(()=> dismissed = true)"
+                    class="btn btn-jungle" style="flex-shrink: 0; padding: 6px 12px; font-size: 11px;">
+                Done
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Stats cards -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <a href="/browse?status=mastered" class="bevel bevel-gold" style="padding: 14px; text-decoration: none; display: flex; align-items: center; gap: 12px;">
+            {{ icons.icon('gem', size=38, tone='gold') }}
+            <div>
+                <div class="hud-num" style="font-size: 22px; color: var(--gold); text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">×{{ mastered }}</div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 4px 0 0;">MASTERED</p>
+            </div>
+        </a>
+        <a href="/browse?status=reviewing" class="bevel bevel-ember" style="padding: 14px; text-decoration: none; display: flex; align-items: center; gap: 12px;">
+            {{ icons.icon('spark', size=38, tone='ember') }}
+            <div>
+                <div class="hud-num" style="font-size: 22px; color: var(--ember); text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">×{{ total_due }}</div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 4px 0 0;">DUE FOR REVIEW</p>
+            </div>
+        </a>
+    </div>
+    <div style="text-align: center; margin-top: -6px;">
+        <a href="/stats" class="font-label" style="font-size: 10px; color: var(--mist); text-decoration: none;">View detailed stats ▸</a>
+    </div>
+
+    <!-- Review Queue -->
+    {% if review_queue %}
+    <div>
+        <div class="section-title" style="margin-bottom: 10px;">
+            <span>Review Queue</span>
+            {% if total_due > review_queue|length %}
+            <span class="font-label" style="font-size: 9px; color: var(--bone-dim); letter-spacing: 0.14em;">{{ review_queue|length }} of {{ total_due }}</span>
+            {% endif %}
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for concept in review_queue %}
+            <a href="/learn/{{ concept.id }}/start" class="bevel" style="padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none;">
+                <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                    <div class="bevel" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; padding: 0;">{{ concept.discipline.icon_emoji }}</div>
+                    <div style="min-width: 0;">
+                        <div style="font-size: 14px; color: var(--bone); font-weight: 600;">{{ concept.name }}</div>
+                        <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 3px 0 0;">{{ concept.discipline.name }}{% if concept.subtopic %} · {{ concept.subtopic.name }}{% endif %}</p>
+                    </div>
+                </div>
+                <span class="chip chip-ember">Review</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- New Concepts -->
+    {% if new_concepts %}
+    <div>
+        <div class="section-title" style="margin-bottom: 10px;">
+            <span>Learn Something New</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for concept in new_concepts %}
+            <a href="/learn/{{ concept.id }}/start" class="bevel" style="padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none;">
+                <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                    <div class="bevel" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; padding: 0;">{{ concept.discipline.icon_emoji }}</div>
+                    <div style="min-width: 0;">
+                        <div style="font-size: 14px; color: var(--bone); font-weight: 600;">{{ concept.name }}</div>
+                        <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 3px 0 0;">{{ concept.discipline.name }}{% if concept.subtopic %} · {{ concept.subtopic.name }}{% endif %}</p>
+                    </div>
+                </div>
+                <span class="chip chip-crystal">New</span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if not review_queue and not new_concepts %}
+    <div style="text-align: center; padding: 40px 0;">
+        {{ icons.icon('star', size=64, tone='gold') }}
+        <h2 class="font-display" style="font-size: 26px; color: var(--gold); margin: 12px 0 4px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">All caught up!</h2>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 0;">No reviews due and no new concepts suggested.</p>
+        <a href="/browse" class="btn btn-primary" style="margin-top: 18px;">Browse All Concepts</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

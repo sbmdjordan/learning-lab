@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;">
+        <div>
+            <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">FILTER</p>
+            <h1 class="font-display" style="font-size: 32px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">{{ title }}</h1>
+            <p style="font-size: 13px; color: var(--bone-dim); margin: 8px 0 0;">{{ concepts | length }} concept{{ 's' if concepts | length != 1 }}</p>
+        </div>
+        <a href="/browse" class="font-label" style="font-size: 10px; color: var(--gold); text-decoration: none; padding-bottom: 8px;">View all ▸</a>
+    </div>
+
+    {% if concepts %}
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+        {% for concept in concepts %}
+        <a href="{% if status in ('reviewing', 'learning') %}/learn/{{ concept.id }}/start{% else %}/concept/{{ concept.id }}{% endif %}"
+           class="bevel{% if status == 'reviewing' %} bevel-ember{% elif status == 'mastered' %} bevel-gold{% elif status == 'learning' %} bevel-crystal{% endif %}"
+           style="padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-decoration: none;">
+            <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                <div class="bevel" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; padding: 0;">{{ concept.discipline.icon_emoji }}</div>
+                <div style="min-width: 0;">
+                    <div style="font-size: 14px; color: var(--bone); font-weight: 600;">{{ concept.name }}</div>
+                    <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 3px 0 0;">{{ concept.discipline.name }}{% if concept.subtopic %} · {{ concept.subtopic.name }}{% endif %}</p>
+                </div>
+            </div>
+            {% if status == 'reviewing' %}
+            <span class="chip chip-ember">Review</span>
+            {% elif status == 'mastered' %}
+            <span class="chip chip-gold">Mastered</span>
+            {% elif status == 'learning' %}
+            <span class="chip chip-crystal">Learning</span>
+            {% endif %}
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 40px 0;">
+        {% if status == 'mastered' %}
+            {{ icons.icon('trophy', size=64, tone='gold') }}
+        {% elif status == 'reviewing' %}
+            {{ icons.icon('star', size=64, tone='gold') }}
+        {% else %}
+            {{ icons.icon('book', size=64, tone='crystal') }}
+        {% endif %}
+        <h2 class="font-display" style="font-size: 22px; color: var(--bone); margin: 12px 0 4px;">{% if status == 'mastered' %}No concepts mastered yet{% elif status == 'reviewing' %}Nothing due for review{% else %}Nothing in progress{% endif %}</h2>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 0;">{% if status == 'mastered' %}Keep studying — you'll get there!{% elif status == 'reviewing' %}All caught up!{% else %}Start a session from the dashboard.{% endif %}</p>
+        <a href="/" class="btn btn-primary" style="margin-top: 18px;">Back to Dashboard</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

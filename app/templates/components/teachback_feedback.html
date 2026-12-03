@@ -1,0 +1,30 @@
+<div class="bevel bevel-gold" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+    <!-- Score breakdown -->
+    <div style="display: flex; align-items: baseline; gap: 12px;">
+        {% set s = feedback.total_score %}
+        <div class="hud-num" style="font-size: 42px; color: {% if s >= 80 %}var(--gold){% elif s >= 60 %}var(--ember){% else %}#ff7676{% endif %}; text-shadow: 0 3px 7px rgba(0,0,0,0.45); line-height: 1;">{{ s }}</div>
+        <p class="font-label" style="font-size: 11px; color: var(--bone-dim); margin: 0;">/ 100 · TEACH-BACK SCORE</p>
+    </div>
+
+    <!-- Rubric scores -->
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+        {% for category in ['accuracy', 'completeness', 'clarity', 'examples', 'depth'] %}
+        <div style="text-align: center;">
+            {% set c = feedback[category] %}
+            <div class="hud-num" style="font-size: 16px; color: {% if c >= 16 %}var(--gold){% elif c >= 12 %}var(--ember){% else %}#ff7676{% endif %}; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1;">{{ c }}</div>
+            <div class="font-label" style="font-size: 8px; color: var(--bone-dim); margin: 4px 0 4px;">{{ category | upper }}</div>
+            <div style="height: 4px; background: var(--shadow); border: 1px solid var(--abyss);">
+                <div style="height: 100%; width: {{ (c / 20 * 100) | round(0) }}%; background: {% if c >= 16 %}linear-gradient(180deg, var(--gold) 0%, var(--gold-dk) 100%){% elif c >= 12 %}linear-gradient(180deg, var(--ember) 0%, var(--ember-dk) 100%){% else %}#ff7676{% endif %};"></div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Feedback -->
+    <div class="bevel" style="padding: 14px; white-space: pre-line; font-size: 14px; color: var(--bone); line-height: 1.6;">{{ feedback.feedback }}</div>
+
+    <!-- Finish session -->
+    <div style="display: flex; justify-content: flex-end;">
+        <a href="/learn/{{ concept.id }}/session/{{ session_id }}/complete" class="btn btn-primary">View Session Summary ▸</a>
+    </div>
+</div>

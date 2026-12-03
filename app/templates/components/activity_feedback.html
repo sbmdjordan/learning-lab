@@ -1,0 +1,16 @@
+<div class="bevel bevel-jungle" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+    <!-- Score -->
+    <div style="display: flex; align-items: center; gap: 12px;">
+        {% set s = feedback.score | int %}
+        <div class="hud-num" style="font-size: 30px; color: {% if s >= 80 %}var(--gold){% elif s >= 60 %}var(--ember){% else %}#ff7676{% endif %}; text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">{{ s }}%</div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0;">ACTIVITY SCORE</p>
+    </div>
+
+    <!-- Feedback -->
+    <div class="bevel" style="padding: 14px; white-space: pre-line; font-size: 14px; color: var(--bone); line-height: 1.6;">{{ feedback.feedback }}</div>
+
+    <!-- Next button -->
+    <div style="display: flex; justify-content: flex-end;">
+        <a href="/learn/{{ concept.id }}/session/{{ session_id }}/quiz" class="btn btn-primary">Next: Quiz ▸</a>
+    </div>
+</div>

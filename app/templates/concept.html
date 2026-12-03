@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ concept.name }} — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 16px;">
+    <!-- Breadcrumb -->
+    <div class="font-label" style="display: flex; align-items: center; gap: 6px; font-size: 9px; color: var(--bone-dim);">
+        <a href="/browse" style="color: var(--mist); text-decoration: none;">Browse</a>
+        <span>·</span>
+        <span>{{ concept.discipline.icon_emoji }} {{ concept.discipline.name }}</span>
+        {% if concept.subtopic %}
+        <span>·</span>
+        <span>{{ concept.subtopic.name }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Concept header -->
+    <div class="bevel" style="padding: 18px;">
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+            <div style="min-width: 0;">
+                <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">{{ concept.discipline.name | upper }}</p>
+                <h1 class="font-display" style="font-size: 32px; color: var(--bone); margin: 0; line-height: 1.05; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">{{ concept.name }}</h1>
+            </div>
+            {% if concept_status == 'mastered' %}
+            <span class="chip chip-gold">Mastered</span>
+            {% elif concept_status == 'reviewing' %}
+            <span class="chip chip-ember">Reviewing</span>
+            {% elif concept_status == 'learning' %}
+            <span class="chip chip-crystal">Learning</span>
+            {% else %}
+            <span class="chip chip-mist">New</span>
+            {% endif %}
+        </div>
+
+        <!-- Latest session scores -->
+        {% if latest_session and latest_session.composite_score is not none %}
+        <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(184,168,122,0.25);">
+            <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 6px;">LAST SESSION SCORE</p>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                {% set s = latest_session.composite_score | round(0) | int %}
+                <div class="hud-num" style="font-size: 30px; color: {% if s >= 80 %}var(--gold){% elif s >= 60 %}var(--ember){% else %}#ff7676{% endif %}; text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">{{ s }}%</div>
+                {% if review_schedule %}
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 0;">NEXT REVIEW · {{ review_schedule.next_review.strftime('%b %d, %Y') | upper }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Start learning button -->
+        <div style="margin-top: 18px;">
+            <a href="/learn/{{ concept.id }}/start" class="btn btn-primary">
+                {% if concept_status == 'new' %}▶ Start Learning{% else %}↻ Review Again{% endif %}
+            </a>
+        </div>
+    </div>
+
+    <!-- Session history -->
+    {% if sessions %}
+    <div>
+        <div class="section-title" style="margin-bottom: 10px;"><span>Session History</span></div>
+        <div class="bevel" style="padding: 14px;">
+            {% for session in sessions %}
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 0; {% if not loop.last %}border-bottom: 1px dashed rgba(184,168,122,0.20);{% endif %}">
+                <div style="font-size: 13px;">
+                    <span style="color: var(--bone);">{{ session.started_at.strftime('%b %d, %Y') }}</span>
+                    <span style="color: var(--bone-dim); margin: 0 6px;">·</span>
+                    <span style="color: var(--bone-dim);">{{ session.session_type | capitalize }}</span>
+                </div>
+                {% if session.composite_score is not none %}
+                {% set s = session.composite_score | round(0) | int %}
+                <span class="hud-num" style="font-size: 14px; color: {% if s >= 80 %}var(--gold){% elif s >= 60 %}var(--ember){% else %}#ff7676{% endif %}; text-shadow: 0 1px 3px rgba(0,0,0,0.40);">{{ s }}%</span>
+                {% else %}
+                <span class="font-label" style="font-size: 9px; color: var(--bone-dim);">IN PROGRESS</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

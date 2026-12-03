@@ -1,0 +1,94 @@
+<form hx-post="/learn/{{ concept.id }}/session/{{ session_id }}/quiz/submit"
+      hx-target="#quiz-container"
+      hx-swap="innerHTML"
+      hx-indicator="#quiz-loading"
+      x-data="{ current: 0, total: {{ questions | length }}, answered: {} }">
+    <input type="hidden" name="attempt_id" value="{{ attempt_id }}">
+
+    {% for q in questions %}
+    {% set qi = loop.index0 %}
+    <div x-show="current === {{ qi }}" class="bevel" style="padding: 18px; margin-bottom: 14px;">
+        <p class="font-label" style="font-size: 10px; color: var(--crystal); margin: 0 0 10px;">QUESTION {{ loop.index }} / {{ questions | length }}</p>
+        <p style="font-size: 15px; color: var(--bone); font-weight: 600; margin: 0 0 16px; line-height: 1.5;">{{ q.question }}</p>
+
+        {% if q.type == 'multiple_choice' %}
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for option in q.options %}
+            <label class="bevel" style="padding: 12px; display: flex; align-items: flex-start; gap: 10px; cursor: pointer;"
+                   :class="answered[{{ qi }}] === '{{ loop.index0 }}' ? 'bevel-jungle' : ''">
+                <input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}"
+                       @change="answered[{{ qi }}] = '{{ loop.index0 }}'"
+                       style="margin-top: 2px; accent-color: var(--moss);">
+                <span style="font-size: 14px; color: var(--bone);">{{ option }}</span>
+            </label>
+            {% endfor %}
+        </div>
+        {% elif q.type == 'true_false' %}
+        <div style="display: flex; gap: 10px;">
+            <label class="bevel" style="flex: 1; padding: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;"
+                   :class="answered[{{ qi }}] === 'true' ? 'bevel-jungle' : ''">
+                <input type="radio" name="q{{ qi }}" value="true"
+                       @change="answered[{{ qi }}] = 'true'"
+                       style="accent-color: var(--moss);">
+                <span style="font-size: 14px; font-weight: 600; color: var(--bone);">True</span>
+            </label>
+            <label class="bevel" style="flex: 1; padding: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;"
+                   :class="answered[{{ qi }}] === 'false' ? 'bevel-jungle' : ''">
+                <input type="radio" name="q{{ qi }}" value="false"
+                       @change="answered[{{ qi }}] = 'false'"
+                       style="accent-color: var(--moss);">
+                <span style="font-size: 14px; font-weight: 600; color: var(--bone);">False</span>
+            </label>
+        </div>
+        {% elif q.type == 'short_text' %}
+        <div>
+            <input type="text" name="q{{ qi }}"
+                   @input="answered[{{ qi }}] = $event.target.value"
+                   placeholder="Type your answer…"
+                   class="input">
+        </div>
+        {% endif %}
+
+        <!-- Navigation -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 18px; gap: 10px;">
+            <button type="button"
+                    x-show="current > 0"
+                    @click="current--"
+                    class="btn btn-ghost" style="padding: 8px 14px; font-size: 11px;">
+                ◂ Previous
+            </button>
+            <div x-show="current === 0"></div>
+
+            <template x-if="current < total - 1">
+                <button type="button" @click="current++" class="btn btn-ghost" style="padding: 8px 14px; font-size: 11px;">
+                    Next ▸
+                </button>
+            </template>
+
+            <template x-if="current === total - 1">
+                <button type="submit" class="btn btn-primary">Submit Quiz ▸</button>
+            </template>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Dot indicator -->
+    <div style="display: flex; justify-content: center; gap: 6px; margin-top: 8px;">
+        {% for q in questions %}
+        <div :class="{
+                'q-on-current': current === {{ loop.index0 }},
+                'q-on-answered': answered[{{ loop.index0 }}] !== undefined && current !== {{ loop.index0 }}
+             }"
+             style="width: 8px; height: 8px; background: var(--abyss-3); border: 1px solid var(--abyss);"></div>
+        {% endfor %}
+    </div>
+
+    <div id="quiz-loading" class="htmx-indicator font-label" style="display: flex; align-items: center; gap: 10px; font-size: 10px; color: var(--bone-dim); margin-top: 12px;">
+        Checking answers…
+    </div>
+</form>
+
+<style>
+.q-on-current { background: var(--crystal) !important; box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4); }
+.q-on-answered { background: var(--gold) !important; box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4); }
+</style>

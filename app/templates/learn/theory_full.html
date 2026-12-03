@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Full Theory: {{ concept.name }} — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 16px;">
+    <!-- Progress bar -->
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="display: flex; gap: 3px; flex: 1;">
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: linear-gradient(180deg, var(--gold) 0%, #7a4a00 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);"></div>
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: var(--abyss-3);"></div>
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: var(--abyss-3);"></div>
+            <div style="flex: 1; height: 6px; border: 1px solid #000; background: var(--abyss-3);"></div>
+        </div>
+        <span class="hud-num" style="font-size: 10px; color: var(--gold);">1 / 4</span>
+    </div>
+
+    <!-- Header -->
+    <div>
+        <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 0 0 4px;">{{ concept.discipline.name | upper }}{% if concept.subtopic %} · {{ concept.subtopic.name | upper }}{% endif %}</p>
+        <h1 class="font-display" style="font-size: 32px; color: var(--bone); margin: 0; line-height: 1.05; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">{{ concept.name }}</h1>
+        <p class="font-label" style="font-size: 10px; color: var(--gold); margin: 10px 0 0;">FULL THEORY · DEEP DIVE</p>
+    </div>
+
+    <!-- Back to summary -->
+    <a href="/learn/{{ concept.id }}/session/{{ session.id }}/theory"
+       class="font-label" style="font-size: 10px; color: var(--mist); text-decoration: none;">◂ Back to summary</a>
+
+    <!-- Full theory content -->
+    <div class="bevel" style="padding: 18px;">
+        <div class="theory-content">
+            {{ theory_html | safe }}
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <a href="/learn/{{ concept.id }}/session/{{ session.id }}/theory" class="btn btn-ghost">◂ Back</a>
+        <a href="/learn/{{ concept.id }}/session/{{ session.id }}/activity" class="btn btn-primary">Next: Activity ▸</a>
+    </div>
+</div>
+{% endblock %}

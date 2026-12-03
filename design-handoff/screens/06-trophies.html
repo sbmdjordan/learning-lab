@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trophies — Learning Lab</title>
+    <link rel="icon" type="image/png" href="../assets/learning-lab-logo.png">
+    <link rel="apple-touch-icon" href="../assets/icon-v3-512.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Learning Lab">
+    <meta name="theme-color" content="#06182e">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/learning-lab-design.css">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: inline-block; }
+        .htmx-request.htmx-indicator { display: inline-block; }
+        [x-cloak] { display: none !important; }
+        @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+        .loading-pulse { animation: pulse-slow 1.5s ease-in-out infinite; }
+
+        /* Theory content (AI-generated prose) stays light-on-dark for legibility.
+           Lives inside a .bevel card on theory screens, NOT inside a .scroll parchment. */
+        .theory-content h2 { font-family: 'Baloo 2', 'Outfit', sans-serif; font-weight: 700; font-size: 23px; color: var(--gold); margin: 4px 0 8px; letter-spacing: 0; }
+        .theory-content h3 { font-family: 'Baloo 2', 'Outfit', sans-serif; font-weight: 700; font-size: 19px; color: var(--gold); margin: 16px 0 4px; letter-spacing: 0; }
+        .theory-content p  { margin-bottom: 10px; line-height: 1.65; font-size: 15px; color: var(--bone); }
+        .theory-content ul, .theory-content ol { margin: 0 0 10px; padding-left: 20px; font-size: 15px; color: var(--bone); }
+        .theory-content li { margin: 0 0 4px; }
+        .theory-content strong { color: #fffbe6; font-weight: 600; }
+        .theory-content blockquote { border-left: 3px solid var(--ember); padding: 6px 12px; margin: 12px 0; color: var(--bone-dim); font-style: italic; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // PS2-era gem palette
+                        abyss:   { DEFAULT: '#06182e', 2: '#0b2138', 3: '#123150', 4: '#1d456b' },
+                        jungle:  { DEFAULT: '#113a1e', 2: '#1c5430' },
+                        moss:    { DEFAULT: '#3aa84e', 2: '#6fe98a' },
+                        gold:    { DEFAULT: '#ffc23c', dk: '#b27d14' },
+                        ember:   { DEFAULT: '#ff6a3d', dk: '#aa3a1c' },
+                        crystal: { DEFAULT: '#74ecff', dk: '#1d7d97' },
+                        rose:    '#ff6e98',
+                        bone:    { DEFAULT: '#f3edda', dim: '#9fb0c4' },
+                        mist:    '#7e94ad',
+                        shadow:  '#03101f',
+                    },
+                    fontFamily: {
+                        pixel:   ['Outfit', 'system-ui', 'sans-serif'],
+                        display: ['Baloo 2', 'Outfit', 'system-ui', 'sans-serif'],
+                        sans:    ['Outfit', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: { bevel: '16px' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full text-bone bg-horizon" data-loudness="standard" hx-boost="true">
+    <!-- Ambient world layer — fixed to viewport, behind everything (z-index: -1).
+         .scanlines paints the biome light washes + bloom + vignette; biome baked to jungle. -->
+    <div class="bg-horizon-layer scanlines" data-biome="jungle" aria-hidden="true"></div>
+
+    <!-- Top bar -->
+    <nav style="background: var(--tab-bg); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid var(--hair); box-shadow: 0 8px 24px -12px rgba(0,0,0,0.6); position: sticky; top: 0; z-index: 50;">
+        <div style="max-width: 640px; margin: 0 auto; padding: 0 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 48px;">
+                <a href="/" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <path d="M12 0.5 L13.7 10.3 L23.5 12 L13.7 13.7 L12 23.5 L10.3 13.7 L0.5 12 L10.3 10.3 Z" fill="#5a3a0e"/>
+  <path d="M12 2.5 L13.2 10.8 L21.5 12 L13.2 13.2 L12 21.5 L10.8 13.2 L2.5 12 L10.8 10.8 Z" fill="#f5b324"/>
+  <circle cx="12" cy="12" r="3" fill="#fbe070"/>
+  <circle cx="12" cy="12" r="1.2" fill="#fff8d6"/>
+</svg>
+                    <span class="font-pixel" style="font-size: 11px; color: var(--gold); text-shadow: 0 1px 3px rgba(0,0,0,0.40); letter-spacing: 0.08em;">LEARNING LAB</span>
+                </a>
+                
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="font-pixel" style="font-size: 10px; color: var(--bone-dim);">ALEX</span>
+                    <a href="/logout" class="font-label" style="font-size: 10px; color: var(--mist); text-decoration: none;">Logout</a>
+                </div>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main style="max-width: 640px; margin: 0 auto; padding: 16px 16px 88px; position: relative; z-index: 1;">
+        
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">ACHIEVEMENTS</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Trophies</h1>
+    </div>
+
+    <!-- Top counter card -->
+    <div class="bevel bevel-gold" style="padding: 18px;">
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0;">TROPHIES COLLECTED</p>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 6px;">
+            <div class="hud-num" style="font-size: 44px; color: var(--gold);">5</div>
+            <div class="hud-num hud-num-sm" style="font-size: 24px; color: var(--bone-dim);">/ 9</div>
+        </div>
+        
+        <div class="gembar gold" style="margin-top: 12px;">
+            
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class="on"></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+            <i class=""></i>
+            
+        </div>
+        
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+        
+        <div class="bevel bevel-gold" style="padding: 12px; text-align: center; ">
+            <div style="font-size: 32px; line-height: 1;">🔥</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--gold); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">FIRST STEPS</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Complete your first session</div>
+        </div>
+        
+        <div class="bevel bevel-gold" style="padding: 12px; text-align: center; ">
+            <div style="font-size: 32px; line-height: 1;">⚖️</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--gold); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">ECONOMIST</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Master 5 economics concepts</div>
+        </div>
+        
+        <div class="bevel bevel-gold" style="padding: 12px; text-align: center; ">
+            <div style="font-size: 32px; line-height: 1;">🧠</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--gold); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">MIND READER</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Master 5 psychology concepts</div>
+        </div>
+        
+        <div class="bevel bevel-gold" style="padding: 12px; text-align: center; ">
+            <div style="font-size: 32px; line-height: 1;">🌟</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--gold); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">WEEK STREAK</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Study 7 days in a row</div>
+        </div>
+        
+        <div class="bevel bevel-gold" style="padding: 12px; text-align: center; ">
+            <div style="font-size: 32px; line-height: 1;">💯</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--gold); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">PERFECT RUN</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Score 100% in a session</div>
+        </div>
+        
+        <div class="bevel" style="padding: 12px; text-align: center; opacity: 0.55;">
+            <div style="font-size: 32px; line-height: 1;">🔒</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--bone-dim); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">POLYMATH</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Master a concept in every discipline</div>
+        </div>
+        
+        <div class="bevel" style="padding: 12px; text-align: center; opacity: 0.55;">
+            <div style="font-size: 32px; line-height: 1;">🔒</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--bone-dim); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">CENTURION</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Complete 100 sessions</div>
+        </div>
+        
+        <div class="bevel" style="padding: 12px; text-align: center; opacity: 0.55;">
+            <div style="font-size: 32px; line-height: 1;">🔒</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--bone-dim); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">SCHOLAR</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Master 50 concepts</div>
+        </div>
+        
+        <div class="bevel" style="padding: 12px; text-align: center; opacity: 0.55;">
+            <div style="font-size: 32px; line-height: 1;">🔒</div>
+            <div class="font-pixel" style="font-size: 10px; color: var(--bone-dim); margin-top: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.40); line-height: 1.25;">UNSTOPPABLE</div>
+            <div style="font-size: 10px; color: var(--bone-dim); margin-top: 4px; line-height: 1.35;">Study 30 days in a row</div>
+        </div>
+        
+    </div>
+
+    
+</div>
+
+
+        
+        <div style="margin-top: 32px; display: flex; align-items: center; justify-content: center; gap: 16px;">
+            <button onclick="window.dispatchEvent(new CustomEvent('open-tutorial'))"
+                    class="font-label"
+                    style="font-size: 10px; color: var(--mist); background: none; border: none; cursor: pointer;">
+                Need help? View tutorial
+            </button>
+            
+            <a href="/admin" class="font-label" style="font-size: 10px; color: var(--mist); text-decoration: none;">Admin</a>
+            
+        </div>
+        
+    </main>
+
+    
+
+    <!-- Bottom tab bar -->
+    
+    <nav class="tabbar">
+        <a href="/" class="tab ">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <path d="M2 12 L12 3 L22 12 L20 12 L20 21 L4 21 L4 12 Z" fill="#5a4a1e"/>
+  <path d="M4 12.5 L12 5 L20 12.5 L19 13 L19 20 L5 20 L5 13 Z" fill="#f4eacc"/>
+  <rect x="10" y="14" width="4" height="6" fill="#b8a87a"/>
+  <circle cx="13" cy="17" r="0.4" fill="#fffbe6"/>
+  <rect x="6.5" y="14" width="2.5" height="2.5" fill="#b8a87a"/>
+</svg>
+            <span>Home</span>
+        </a>
+        <a href="/browse" class="tab ">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <circle cx="10" cy="10" r="7.5" fill="#5a4a1e"/>
+  <circle cx="10" cy="10" r="6" fill="#f4eacc"/>
+  <circle cx="10" cy="10" r="4.5" fill="#b8a87a"/>
+  <circle cx="8.5" cy="8" r="1.4" fill="#fffbe6"/>
+  <rect x="14" y="14.5" width="9" height="3.2" rx="1.4" transform="rotate(45 15 16)" fill="#5a4a1e"/>
+  <rect x="15" y="14.9" width="7" height="2.4" rx="1" transform="rotate(45 15 16)" fill="#f4eacc"/>
+</svg>
+            <span>Browse</span>
+        </a>
+        <a href="/playbook" hx-boost="false" class="tab ">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <rect x="3" y="3" width="18" height="18" rx="0.5" fill="#5a4a1e"/>
+  <rect x="3" y="3" width="3" height="18" fill="#000" opacity="0.5"/>
+  <rect x="6.5" y="4" width="13.5" height="16" fill="#f4eacc"/>
+  <circle cx="13.25" cy="10" r="2.5" fill="#b8a87a"/>
+  <circle cx="13.25" cy="10" r="1" fill="#fffbe6"/>
+  <rect x="11" y="14" width="4.5" height="1.5" fill="#b8a87a"/>
+  <rect x="11" y="16" width="4.5" height="1.5" fill="#b8a87a"/>
+</svg>
+            <span>Playbook</span>
+        </a>
+        <a href="/trophies" class="tab active">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <path d="M5.5 6 C 2 6 2 12 5.5 12 L 5.5 10 C 4 10 4 8 5.5 8 Z" fill="#5a3a0e"/>
+  <path d="M18.5 6 C 22 6 22 12 18.5 12 L 18.5 10 C 20 10 20 8 18.5 8 Z" fill="#5a3a0e"/>
+  <path d="M6 3.5 H 18 L 17 13.5 C 17 15.5 14.8 16.5 12 16.5 C 9.2 16.5 7 15.5 7 13.5 Z" fill="#5a3a0e"/>
+  <path d="M7 4.5 H 17 L 16 13 C 16 14.5 14.2 15.2 12 15.2 C 9.8 15.2 8 14.5 8 13 Z" fill="#f5b324"/>
+  <path d="M9 5.5 C 9 8.5 9 11 9.4 13.2" stroke="#fff8d6" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <rect x="10.5" y="16.5" width="3" height="2.5" fill="#5a3a0e"/>
+  <rect x="7" y="19" width="10" height="2.5" fill="#5a3a0e"/>
+  <rect x="7.5" y="19.5" width="9" height="1.2" fill="#fbe070"/>
+</svg>
+            <span>Trophies</span>
+        </a>
+        <a href="/leaderboard" class="tab ">
+            <svg viewBox="0 0 24 24" width="22" height="22" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <rect x="2" y="20" width="20" height="2" fill="#5a4a1e"/>
+  <rect x="4" y="13" width="4" height="7" fill="#5a4a1e"/>
+  <rect x="4.5" y="13.5" width="3" height="6" fill="#f4eacc"/>
+  <rect x="10" y="8" width="4" height="12" fill="#5a4a1e"/>
+  <rect x="10.5" y="8.5" width="3" height="11" fill="#b8a87a"/>
+  <rect x="16" y="4" width="4" height="16" fill="#5a4a1e"/>
+  <rect x="16.5" y="4.5" width="3" height="15" fill="#fffbe6"/>
+</svg>
+            <span>Ranks</span>
+        </a>
+    </nav>
+
+    <!-- Tutorial overlay -->
+    
+<!-- Tutorial overlay -->
+<div x-data="{ step: 0, open: false }"
+     x-show="open"
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-150"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     x-cloak
+     @open-tutorial.window="open = true; step = 0"
+     class="fixed inset-0"
+     style="z-index: 200; display: flex; align-items: center; justify-content: center; background: rgba(0,4,14,0.78); padding: 16px;">
+
+    <div class="bevel"
+         style="background: var(--abyss-2); max-width: 380px; width: 100%; max-height: 78vh; display: flex; flex-direction: column; overflow: hidden;"
+         @click.outside="null">
+
+        <!-- Progress dots -->
+        <div style="display: flex; justify-content: center; gap: 6px; padding-top: 16px; flex-shrink: 0;">
+            <template x-for="i in 4">
+                <div style="width: 8px; height: 8px; border: 1px solid var(--abyss);"
+                     :style="step >= i - 1 ? 'background: var(--gold); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4);' : 'background: var(--abyss-3);'"></div>
+            </template>
+        </div>
+
+        <!-- Slide content -->
+        <div style="padding: 18px 22px; flex: 1; overflow-y: auto;">
+
+            <!-- Slide 0: Welcome -->
+            <div x-show="step === 0" style="text-align: center;">
+                <div style="display: inline-block;"><svg viewBox="0 0 24 24" width="56" height="56" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <path d="M12 0.5 L13.7 10.3 L23.5 12 L13.7 13.7 L12 23.5 L10.3 13.7 L0.5 12 L10.3 10.3 Z" fill="#5a3a0e"/>
+  <path d="M12 2.5 L13.2 10.8 L21.5 12 L13.2 13.2 L12 21.5 L10.8 13.2 L2.5 12 L10.8 10.8 Z" fill="#f5b324"/>
+  <circle cx="12" cy="12" r="3" fill="#fbe070"/>
+  <circle cx="12" cy="12" r="1.2" fill="#fff8d6"/>
+</svg></div>
+                <h2 class="font-display" style="font-size: 26px; color: var(--gold); margin: 10px 0 8px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Welcome to Learning Lab!</h2>
+                <p style="font-size: 13px; color: var(--bone); line-height: 1.6; margin: 0;">
+                    Master mental models and big ideas across physics, economics, psychology, and more — using <strong style="color: var(--gold);">active learning</strong> techniques proven by science.
+                </p>
+            </div>
+
+            <!-- Slide 1: How a session works -->
+            <div x-show="step === 1">
+                <h2 class="font-display" style="font-size: 22px; color: var(--gold); text-align: center; margin: 0 0 14px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Each Session</h2>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="bevel bevel-gold hud-num hud-num-sm" style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gold); flex-shrink: 0; padding: 0;">1</div>
+                        <div style="font-size: 13px; color: var(--bone);"><strong style="color: var(--gold);">Read</strong> — a bite-sized summary, with a full deep-dive available</div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="bevel bevel-gold hud-num hud-num-sm" style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gold); flex-shrink: 0; padding: 0;">2</div>
+                        <div style="font-size: 13px; color: var(--bone);"><strong style="color: var(--gold);">Apply</strong> — a short exercise to use the concept</div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="bevel bevel-gold hud-num hud-num-sm" style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gold); flex-shrink: 0; padding: 0;">3</div>
+                        <div style="font-size: 13px; color: var(--bone);"><strong style="color: var(--gold);">Quiz</strong> — 5 quick questions to test your understanding</div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="bevel bevel-gold hud-num hud-num-sm" style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gold); flex-shrink: 0; padding: 0;">4</div>
+                        <div style="font-size: 13px; color: var(--bone);"><strong style="color: var(--gold);">Teach back</strong> — explain it in your own words</div>
+                    </div>
+                    
+                </div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); text-align: center; margin-top: 14px;">EACH SESSION TAKES ABOUT 5–10 MINUTES</p>
+            </div>
+
+            <!-- Slide 2: What you earn -->
+            <div x-show="step === 2">
+                <h2 class="font-display" style="font-size: 22px; color: var(--gold); text-align: center; margin: 0 0 14px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">What You Earn</h2>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div class="bevel bevel-jungle" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        <svg viewBox="0 0 24 24" width="28" height="28" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <rect x="3.5" y="4" width="17" height="16" fill="#082916"/>
+  <rect x="4" y="4.5" width="16" height="15" fill="#3aa84e"/>
+  <rect x="7" y="8" width="10" height="1.4" fill="#62d97a"/>
+  <rect x="7" y="11" width="8" height="1.4" fill="#62d97a"/>
+  <rect x="7" y="14" width="10" height="1.4" fill="#62d97a"/>
+  <ellipse cx="12" cy="4" rx="8.5" ry="2.4" fill="#082916"/>
+  <ellipse cx="12" cy="3.5" rx="8.5" ry="2" fill="#62d97a"/>
+  <ellipse cx="12" cy="20" rx="8.5" ry="2.4" fill="#082916"/>
+  <ellipse cx="12" cy="19.6" rx="8.5" ry="2" fill="#62d97a"/>
+  <ellipse cx="9.5" cy="3.2" rx="2.5" ry="0.6" fill="#d8f4dd" opacity="0.7"/>
+</svg>
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--moss-2);">ACTION CHALLENGES</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">Real-world tasks after every session</div>
+                        </div>
+                    </div>
+                    <div class="bevel bevel-crystal" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        <svg viewBox="0 0 24 24" width="28" height="28" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <rect x="3" y="3" width="18" height="18" rx="0.5" fill="#08384a"/>
+  <rect x="3" y="3" width="3" height="18" fill="#000" opacity="0.5"/>
+  <rect x="6.5" y="4" width="13.5" height="16" fill="#6be7ff"/>
+  <circle cx="13.25" cy="10" r="2.5" fill="#a8f1ff"/>
+  <circle cx="13.25" cy="10" r="1" fill="#ffffff"/>
+  <rect x="11" y="14" width="4.5" height="1.5" fill="#a8f1ff"/>
+  <rect x="11" y="16" width="4.5" height="1.5" fill="#a8f1ff"/>
+</svg>
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--crystal);">PLAYBOOK CARDS</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">Score 70%+ to collect actionable rules</div>
+                        </div>
+                    </div>
+                    <div class="bevel bevel-gold" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        <svg viewBox="0 0 24 24" width="28" height="28" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <path d="M5.5 6 C 2 6 2 12 5.5 12 L 5.5 10 C 4 10 4 8 5.5 8 Z" fill="#5a3a0e"/>
+  <path d="M18.5 6 C 22 6 22 12 18.5 12 L 18.5 10 C 20 10 20 8 18.5 8 Z" fill="#5a3a0e"/>
+  <path d="M6 3.5 H 18 L 17 13.5 C 17 15.5 14.8 16.5 12 16.5 C 9.2 16.5 7 15.5 7 13.5 Z" fill="#5a3a0e"/>
+  <path d="M7 4.5 H 17 L 16 13 C 16 14.5 14.2 15.2 12 15.2 C 9.8 15.2 8 14.5 8 13 Z" fill="#f5b324"/>
+  <path d="M9 5.5 C 9 8.5 9 11 9.4 13.2" stroke="#fff8d6" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <rect x="10.5" y="16.5" width="3" height="2.5" fill="#5a3a0e"/>
+  <rect x="7" y="19" width="10" height="2.5" fill="#5a3a0e"/>
+  <rect x="7.5" y="19.5" width="9" height="1.2" fill="#fbe070"/>
+</svg>
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--gold);">TROPHIES</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">Earn achievements as you hit milestones</div>
+                        </div>
+                    </div>
+                    <div class="bevel bevel-ember" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        <svg viewBox="0 0 24 24" width="28" height="28" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <rect x="2" y="20" width="20" height="2" fill="#5a1a08"/>
+  <rect x="4" y="13" width="4" height="7" fill="#5a1a08"/>
+  <rect x="4.5" y="13.5" width="3" height="6" fill="#ff5a2b"/>
+  <rect x="10" y="8" width="4" height="12" fill="#5a1a08"/>
+  <rect x="10.5" y="8.5" width="3" height="11" fill="#f5b324"/>
+  <rect x="16" y="4" width="4" height="16" fill="#5a1a08"/>
+  <rect x="16.5" y="4.5" width="3" height="15" fill="#fff5e6"/>
+</svg>
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--ember);">LEADERBOARD</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">See how you rank against other learners</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); text-align: center; margin-top: 12px;">USE THE TABS AT THE BOTTOM TO EXPLORE</p>
+            </div>
+
+            <!-- Slide 3: Get started -->
+            <div x-show="step === 3" style="text-align: center;">
+                <div style="display: inline-block;"><svg viewBox="0 0 24 24" width="64" height="64" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <polygon points="12,1.5 14.7,9.3 23,9.5 16.4,14.3 18.6,22 12,17.3 5.4,22 7.6,14.3 1,9.5 9.3,9.3" fill="#5a3a0e"/>
+  <polygon points="12,3.2 14.3,9.8 21.4,10 16,14 17.8,20.5 12,16.5 6.2,20.5 8,14 2.6,10 9.7,9.8" fill="#f5b324"/>
+  <polygon points="12,3.2 14.3,9.8 12,11.5 9.7,9.8" fill="#fbe070"/>
+  <circle cx="12" cy="11" r="1.5" fill="#fff8d6"/>
+</svg></div>
+                <h2 class="font-display" style="font-size: 26px; color: var(--gold); margin: 10px 0 8px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">You're all set!</h2>
+                <p style="font-size: 13px; color: var(--bone); line-height: 1.6; margin: 0;">
+                    Pick your first concept and start learning. The more you study, the smarter you get — and it compounds.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer buttons -->
+        <div style="padding: 0 22px 18px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 10px;">
+            <button x-show="step > 0" @click="step--" class="btn btn-ghost" style="padding: 8px 14px; font-size: 11px;">Back</button>
+            <div x-show="step === 0"></div>
+            <button x-show="step < 3" @click="step++" class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;">Next ▸</button>
+            <button x-show="step === 3"
+                    @click="fetch('/api/tutorial/complete', {method:'POST'}).catch(()=>{}); open = false"
+                    class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;">
+                Get Started
+            </button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

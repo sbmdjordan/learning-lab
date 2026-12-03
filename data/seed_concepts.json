@@ -1,0 +1,721 @@
+{
+  "disciplines": [
+    {
+      "name": "Algorithms",
+      "icon": "⚙️",
+      "color": "#6366f1",
+      "subtopics": [
+        {
+          "name": "Core Algorithmic Thinking",
+          "concepts": [
+            "Divide and conquer (break big problems into smaller ones)",
+            "Recursion and self-similarity",
+            "Greedy algorithms (local vs global optima)",
+            "Dynamic programming (reusing solved subproblems)",
+            "Searching (narrowing the search space)",
+            "Sorting (ordering enables efficiency)"
+          ]
+        },
+        {
+          "name": "Data Structures as Mental Models",
+          "concepts": [
+            "Queues (first-in-first-out)",
+            "Stacks (last-in-first-out)",
+            "Hash tables (instant lookup via indexing)",
+            "Graphs and networks (nodes and connections)",
+            "Trees (hierarchical structure)"
+          ]
+        },
+        {
+          "name": "Complexity & Limits",
+          "concepts": [
+            "Time complexity (fast vs slow growth)",
+            "Trade-offs: speed vs memory vs accuracy",
+            "Why some problems scale badly",
+            "NP-completeness (problems that are hard to solve)",
+            "Approximation when perfection is impossible",
+            "Combinatorial explosion"
+          ]
+        },
+        {
+          "name": "Network & Graph Thinking",
+          "concepts": [
+            "Network effects and connectivity",
+            "Bottlenecks and critical paths",
+            "Graph traversal (exploring connected systems)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Biology",
+      "icon": "🧬",
+      "color": "#22c55e",
+      "subtopics": [
+        {
+          "name": "Evolution & Natural Selection",
+          "concepts": [
+            "Natural selection as an algorithm",
+            "Variation and mutation",
+            "Fitness and adaptation",
+            "Trade-offs (nothing is optimized for everything)",
+            "Red Queen effect (running to stay in place)",
+            "Convergent evolution (independent solutions to same problem)",
+            "Genetic drift (randomness in small populations)"
+          ]
+        },
+        {
+          "name": "Competition, Cooperation & Symbiosis",
+          "concepts": [
+            "Cooperation as survival strategy",
+            "Parasitism, mutualism, commensalism",
+            "Competition for scarce resources"
+          ]
+        },
+        {
+          "name": "Systems & Feedback Loops",
+          "concepts": [
+            "Homeostasis (self-regulating stability)",
+            "Positive feedback (runaway effects)",
+            "Negative feedback (restoring balance)",
+            "Carrying capacity",
+            "Punctuated equilibrium (long stability, sudden change)"
+          ]
+        },
+        {
+          "name": "Death, Aging & Entropy",
+          "concepts": [
+            "Aging as accumulated entropy",
+            "Trade-offs between repair and reproduction",
+            "Cellular damage and degradation"
+          ]
+        },
+        {
+          "name": "Environment & Constraints",
+          "concepts": [
+            "Limiting factors",
+            "Adaptation to constraints",
+            "Ecological niches (specialization)"
+          ]
+        },
+        {
+          "name": "Information & Regulation",
+          "concepts": [
+            "Gene regulation (switches on/off)",
+            "Mutations as source of novelty and error",
+            "Structure determines function"
+          ]
+        },
+        {
+          "name": "Reproduction & Life Strategy",
+          "concepts": [
+            "Trade-offs between survival and reproduction",
+            "Sexual vs asexual reproduction (diversity vs efficiency)"
+          ]
+        },
+        {
+          "name": "Neuroscience",
+          "concepts": [
+            "Neuroplasticity (the brain rewires itself based on experience)",
+            "Hebbian learning (neurons that fire together wire together)",
+            "Dopamine reward circuits (why we chase short-term rewards)",
+            "Cognitive load (working memory limits affect decision quality)",
+            "Myelination (repetition builds skill highways)",
+            "Fight/flight/freeze (stress hijacks rational thinking)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chemistry",
+      "icon": "🧪",
+      "color": "#f59e0b",
+      "subtopics": [
+        {
+          "name": "Energy & Reactions",
+          "concepts": [
+            "Activation energy (minimum energy to start a process)",
+            "Catalysts (lowering barriers without being consumed)",
+            "Exothermic vs endothermic (energy released vs absorbed)",
+            "Conservation of mass (nothing is created or destroyed)"
+          ]
+        },
+        {
+          "name": "Equilibrium & Rates",
+          "concepts": [
+            "Chemical equilibrium (balanced opposing forces)",
+            "Factors affecting reaction speed",
+            "Rate-limiting steps"
+          ]
+        },
+        {
+          "name": "Phase & Concentration",
+          "concepts": [
+            "Phase transitions (tipping points in matter)",
+            "Concentration and dilution effects",
+            "Saturation (capacity limits)"
+          ]
+        },
+        {
+          "name": "Bonding & Forces",
+          "concepts": [
+            "Covalent bonding (sharing creates strength)",
+            "Ionic bonding (opposites attract)",
+            "Intermolecular forces (weak forces, large effects)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Computers",
+      "icon": "🖥️",
+      "color": "#3b82f6",
+      "subtopics": [
+        {
+          "name": "Abstraction & Modularity",
+          "concepts": [
+            "Abstraction layers (hiding complexity)",
+            "APIs as contracts between systems",
+            "Why abstractions leak (and cause failures)",
+            "Black boxes and why they work"
+          ]
+        },
+        {
+          "name": "Leverage & Automation",
+          "concepts": [
+            "Software as permissionless leverage",
+            "Zero marginal cost of replication",
+            "Automation of judgment vs labor",
+            "Winner-take-most dynamics"
+          ]
+        },
+        {
+          "name": "Computation & Limits",
+          "concepts": [
+            "Deterministic vs non-deterministic processes",
+            "Limits of computation (some problems are unsolvable)",
+            "Edge cases and why they matter",
+            "Information vs meaning"
+          ]
+        },
+        {
+          "name": "Caching, Memory & Trade-offs",
+          "concepts": [
+            "Caching as a universal pattern",
+            "Speed vs persistence trade-off",
+            "Lossless vs lossy (compression trade-offs)"
+          ]
+        },
+        {
+          "name": "Networks & Distribution",
+          "concepts": [
+            "Centralized vs distributed systems",
+            "Why networks fail differently than single machines",
+            "Latency vs throughput"
+          ]
+        },
+        {
+          "name": "Reliability & Failure",
+          "concepts": [
+            "Single points of failure",
+            "Graceful degradation",
+            "Horizontal vs vertical scaling",
+            "Amdahl's law (limits of parallelism)"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ethics",
+      "icon": "⚖️",
+      "color": "#8b5cf6",
+      "subtopics": [
+        {
+          "name": "Consequences vs Intentions",
+          "concepts": [
+            "Outcomes-based thinking (consequentialism)",
+            "Intention-based thinking (deontology)",
+            "Unintended consequences"
+          ]
+        },
+        {
+          "name": "Incentives & Moral Behavior",
+          "concepts": [
+            "Skin in the game",
+            "Why 'good people' do bad things",
+            "Incentives vs stated values",
+            "Ethical fading (gradual normalization of wrongdoing)"
+          ]
+        },
+        {
+          "name": "Moral Trade-offs",
+          "concepts": [
+            "Lesser-evil decisions",
+            "Competing goods",
+            "No-win scenarios"
+          ]
+        },
+        {
+          "name": "Power & Ethics",
+          "concepts": [
+            "Power asymmetry",
+            "Selective enforcement",
+            "Rules for the powerful vs powerless"
+          ]
+        },
+        {
+          "name": "Reciprocity & Fairness",
+          "concepts": [
+            "Tit-for-tat behavior",
+            "Free riders",
+            "Cooperation vs exploitation"
+          ]
+        },
+        {
+          "name": "Responsibility & Agency",
+          "concepts": [
+            "Diffusion of responsibility",
+            "'Just following orders' (obedience to authority)",
+            "Collective vs individual responsibility"
+          ]
+        },
+        {
+          "name": "Rules vs Principles",
+          "concepts": [
+            "Rule-based vs principle-based thinking",
+            "Bureaucratic morality",
+            "Precautionary principle",
+            "Rawls' veil of ignorance"
+          ]
+        },
+        {
+          "name": "Self-Interest vs Altruism",
+          "concepts": [
+            "Enlightened self-interest",
+            "When altruism breaks systems"
+          ]
+        },
+        {
+          "name": "Signaling & Virtue",
+          "concepts": [
+            "Public virtue vs private behavior",
+            "Reputation vs integrity",
+            "Moral signaling"
+          ]
+        },
+        {
+          "name": "Time Horizon in Ethics",
+          "concepts": [
+            "Delayed consequences",
+            "Sustainability of behavior",
+            "Immediate harm vs long-term benefit"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Math",
+      "icon": "📐",
+      "color": "#ef4444",
+      "subtopics": [
+        {
+          "name": "Probability & Bayesian Thinking",
+          "concepts": [
+            "Bayes' theorem (updating beliefs with evidence)",
+            "Base rates (the denominator matters)",
+            "Expected value",
+            "Independence vs dependence",
+            "Law of large numbers",
+            "Regression to the mean"
+          ]
+        },
+        {
+          "name": "Compounding & Growth",
+          "concepts": [
+            "Exponential growth and compound interest",
+            "Power laws (80/20 distributions)",
+            "Doubling time (Rule of 72)",
+            "Fat tails and black swans",
+            "Linear vs exponential (humans misjudge this)"
+          ]
+        },
+        {
+          "name": "Logic & Reasoning",
+          "concepts": [
+            "Necessary vs sufficient conditions",
+            "Second-order reasoning (what happens next?)",
+            "Causation vs correlation",
+            "Deductive vs inductive reasoning",
+            "Assumptions and hidden premises",
+            "Logical fallacies",
+            "Consistency and contradictions"
+          ]
+        },
+        {
+          "name": "Optimization & Trade-offs",
+          "concepts": [
+            "Local vs global optimum",
+            "Maximizing vs satisficing",
+            "Constraints shape solutions",
+            "Marginal thinking"
+          ]
+        },
+        {
+          "name": "Statistics & Measurement",
+          "concepts": [
+            "Sampling bias",
+            "Variance and standard deviation (spread matters)",
+            "Mean vs median (averages lie)",
+            "Orders of magnitude",
+            "Fermi estimation (order-of-magnitude reasoning)"
+          ]
+        },
+        {
+          "name": "Functions & Change",
+          "concepts": [
+            "Feedback loops (positive and negative)",
+            "Growth vs decay",
+            "Rates of change (slopes)",
+            "Log vs linear scales"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Microeconomics",
+      "icon": "📈",
+      "color": "#14b8a6",
+      "subtopics": [
+        {
+          "name": "Supply, Demand & Markets",
+          "concepts": [
+            "Supply and demand equilibrium",
+            "Price elasticity",
+            "Substitutes vs complements",
+            "Consumer surplus and producer surplus"
+          ]
+        },
+        {
+          "name": "Incentives & Behavior",
+          "concepts": [
+            "Incentives drive behavior (explicit and implicit)",
+            "Principal-agent problem",
+            "Adverse selection (hidden information before transaction)",
+            "Moral hazard (risk-taking when insulated from consequences)"
+          ]
+        },
+        {
+          "name": "Costs & Marginal Thinking",
+          "concepts": [
+            "Opportunity cost (the road not taken)",
+            "Sunk cost fallacy",
+            "Marginal cost vs average cost",
+            "Fixed vs variable costs"
+          ]
+        },
+        {
+          "name": "Competition & Strategy",
+          "concepts": [
+            "Economies of scale",
+            "Network effects",
+            "Switching costs and lock-in",
+            "Barriers to entry",
+            "Winner-take-all markets",
+            "Creative destruction (Schumpeter)"
+          ]
+        },
+        {
+          "name": "Game Theory",
+          "concepts": [
+            "Prisoner's Dilemma",
+            "Nash equilibrium",
+            "Zero-sum vs positive-sum games",
+            "Tit-for-tat strategies",
+            "Repeated games vs one-shot games"
+          ]
+        },
+        {
+          "name": "Information & Asymmetry",
+          "concepts": [
+            "Information asymmetry",
+            "Signaling vs screening",
+            "Reputation effects",
+            "Trust and verification"
+          ]
+        },
+        {
+          "name": "Externalities & Second-Order Effects",
+          "concepts": [
+            "Positive vs negative externalities",
+            "Tragedy of the commons",
+            "Unintended consequences"
+          ]
+        },
+        {
+          "name": "Time, Risk & Uncertainty",
+          "concepts": [
+            "Risk vs uncertainty",
+            "Expected value thinking",
+            "Discounting the future"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Persuasion",
+      "icon": "📣",
+      "color": "#f97316",
+      "subtopics": [
+        {
+          "name": "Cialdini's Principles",
+          "concepts": [
+            "Reciprocity (give before you ask)",
+            "Social proof (following the crowd)",
+            "Scarcity (fear of missing out)",
+            "Commitment and consistency",
+            "Liking (we say yes to people we like)",
+            "Authority (credibility and expertise)"
+          ]
+        },
+        {
+          "name": "Framing & Context",
+          "concepts": [
+            "Defaults and anchoring",
+            "Loss framing vs gain framing",
+            "Contrast effects"
+          ]
+        },
+        {
+          "name": "Emotional Drivers",
+          "concepts": [
+            "Fear vs desire as motivators",
+            "Pain avoidance over pleasure seeking",
+            "Relief, hope, safety"
+          ]
+        },
+        {
+          "name": "Identity & Beliefs",
+          "concepts": [
+            "Identity-protective cognition",
+            "Belief as self-image",
+            "Ego defense mechanisms"
+          ]
+        },
+        {
+          "name": "Resistance & Reactance",
+          "concepts": [
+            "Psychological reactance (pushing back when told what to do)",
+            "Choice illusion (feeling of autonomy)",
+            "Autonomy preservation"
+          ]
+        },
+        {
+          "name": "Status & Social Positioning",
+          "concepts": [
+            "Status gain vs status threat",
+            "Dominance vs prestige",
+            "Association and signaling"
+          ]
+        },
+        {
+          "name": "Simplicity & Clarity",
+          "concepts": [
+            "Reduction, not addition",
+            "One clear takeaway",
+            "Cognitive ease"
+          ]
+        },
+        {
+          "name": "Trust & Credibility",
+          "concepts": [
+            "Alignment of incentives (skin in the game)",
+            "Track record and proof",
+            "Authority vs authenticity"
+          ]
+        },
+        {
+          "name": "Rhetoric & Argumentation",
+          "concepts": [
+            "Steel-manning (strongest version of opponent's argument)",
+            "The Socratic method (leading with questions)"
+          ]
+        },
+        {
+          "name": "Timing & Readiness",
+          "concepts": [
+            "Cognitive load (mental bandwidth)",
+            "Emotional state affects receptivity",
+            "Readiness to change"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Physics",
+      "icon": "⚛️",
+      "color": "#06b6d4",
+      "subtopics": [
+        {
+          "name": "Atoms in Motion",
+          "concepts": [
+            "All macroscopic phenomena arise from particle behavior (Feynman)",
+            "Phase transitions as emergent tipping points"
+          ]
+        },
+        {
+          "name": "Motion & Forces",
+          "concepts": [
+            "Inertia (objects resist change)",
+            "Newton's Laws (intuition, not formulas)",
+            "Friction (resistance to change)",
+            "Leverage and mechanical advantage",
+            "Momentum (mass in motion is hard to stop)"
+          ]
+        },
+        {
+          "name": "Energy & Conservation",
+          "concepts": [
+            "Conservation of energy (energy changes form, never disappears)",
+            "Kinetic vs potential energy (stored vs active)",
+            "Energy transfer and transformation"
+          ]
+        },
+        {
+          "name": "Entropy & Thermodynamics",
+          "concepts": [
+            "Entropy (tendency toward disorder)",
+            "Irreversibility (you can't unscramble an egg)",
+            "Efficiency limits (no process is 100% efficient)",
+            "Heat vs temperature"
+          ]
+        },
+        {
+          "name": "Waves & Resonance",
+          "concepts": [
+            "Resonance (small inputs, large outputs at right frequency)",
+            "Superposition (effects combine and interfere)",
+            "Frequency and wavelength"
+          ]
+        },
+        {
+          "name": "Quantum & Uncertainty",
+          "concepts": [
+            "Probability, not certainty (at fundamental level)",
+            "Observation affects outcomes",
+            "Uncertainty principle (limits of measurement)"
+          ]
+        },
+        {
+          "name": "Relativity & Frames",
+          "concepts": [
+            "Reference frames (perspective changes observations)",
+            "Relativity (no absolute frame)",
+            "Closed vs open systems"
+          ]
+        },
+        {
+          "name": "Emergence & Conservation",
+          "concepts": [
+            "Emergence (complex behavior from simple rules)",
+            "Conservation laws (what stays the same amid change)",
+            "Symmetry and symmetry breaking"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Psychology",
+      "icon": "🧠",
+      "color": "#ec4899",
+      "subtopics": [
+        {
+          "name": "Cognitive Biases",
+          "concepts": [
+            "Confirmation bias (seeking what confirms beliefs)",
+            "Availability bias (judging by what comes to mind easily)",
+            "Loss aversion (losses hurt more than equivalent gains)",
+            "Anchoring (first number sets the range)",
+            "Overconfidence",
+            "Dunning-Kruger effect (incompetence breeds overconfidence)",
+            "Survivorship bias (only seeing the winners)",
+            "Hindsight bias (I knew it all along)"
+          ]
+        },
+        {
+          "name": "Heuristics & Decision-Making",
+          "concepts": [
+            "Fast vs slow thinking (System 1 and System 2)",
+            "Satisficing vs optimizing",
+            "Pattern recognition (and pattern hallucination)",
+            "Rules of thumb (when they help, when they mislead)"
+          ]
+        },
+        {
+          "name": "Social Psychology",
+          "concepts": [
+            "Conformity",
+            "Social proof",
+            "In-group vs out-group bias",
+            "Authority and obedience (Milgram)",
+            "Bystander effect (diffusion of responsibility)",
+            "Groupthink (conformity suppresses dissent)"
+          ]
+        },
+        {
+          "name": "Motivation & Incentives",
+          "concepts": [
+            "Intrinsic vs extrinsic motivation",
+            "Pleasure vs pain avoidance",
+            "Short-term vs long-term incentives",
+            "Status, power, security, meaning as drivers"
+          ]
+        },
+        {
+          "name": "Conditioning & Habits",
+          "concepts": [
+            "Operant conditioning (rewards and punishments shape behavior)",
+            "Classical conditioning (association learning)",
+            "Reward schedules (variable rewards are most addictive)",
+            "Habit loops (cue, routine, reward)",
+            "Learned helplessness"
+          ]
+        },
+        {
+          "name": "Emotion & Decision-Making",
+          "concepts": [
+            "Emotion precedes logic",
+            "Emotional regulation vs suppression",
+            "Scarcity mindset (stress narrows cognition)"
+          ]
+        },
+        {
+          "name": "Identity & Self-Deception",
+          "concepts": [
+            "Cognitive dissonance (discomfort from contradictory beliefs)",
+            "Identity attachment (beliefs become 'self')",
+            "Motivated reasoning (reasoning backward from desired conclusion)",
+            "Self-image maintenance",
+            "Rationalization"
+          ]
+        },
+        {
+          "name": "Perception & Reality Construction",
+          "concepts": [
+            "Narrative construction (we story everything)",
+            "Framing effects (presentation changes perception)",
+            "Peak-end rule (memories defined by peaks and endings)",
+            "Mere exposure effect (familiarity breeds liking)",
+            "Selective attention (we see what we focus on)"
+          ]
+        },
+        {
+          "name": "Attention & Focus",
+          "concepts": [
+            "Attention as a scarce resource",
+            "Dopamine loops (reward-seeking behavior)"
+          ]
+        }
+      ]
+    }
+  ]
+}

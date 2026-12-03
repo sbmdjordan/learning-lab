@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Browse — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">LIBRARY</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Browse Concepts</h1>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 8px 0 0;">Explore mental models across all disciplines</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+        {% for discipline in disciplines %}
+        <div x-data="{ open: false }" class="bevel" style="padding: 0; overflow: hidden;">
+            <!-- Discipline header -->
+            <button @click="open = !open"
+                    style="width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 14px; background: transparent; border: 0; cursor: pointer; color: var(--bone); text-align: left;">
+                <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+                    <div class="bevel" style="width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; padding: 0;">{{ discipline.icon_emoji }}</div>
+                    <div style="min-width: 0;">
+                        <div class="font-display" style="font-size: 22px; color: var(--bone); line-height: 1;">{{ discipline.name }}</div>
+                        <div class="font-label" style="font-size: 9px; color: var(--bone-dim); margin-top: 4px;">
+                            {{ disc_stats[discipline.id].total }} concepts
+                            {% if disc_stats[discipline.id].mastered > 0 %}
+                            · <span style="color: var(--gold);">{{ disc_stats[discipline.id].mastered }} mastered</span>
+                            {% endif %}
+                            {% if disc_stats[discipline.id].learning > 0 %}
+                            · <span style="color: var(--ember);">{{ disc_stats[discipline.id].learning }} in progress</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <span :class="{ 'rotate-90': open }" style="color: var(--gold); font-size: 18px; transition: transform 120ms; display: inline-block;">▸</span>
+            </button>
+
+            <!-- Concepts list -->
+            <div x-show="open" x-collapse style="border-top: 1px solid var(--abyss-3); background: rgba(0,0,0,0.20);">
+                {% for subtopic in discipline.subtopics | sort(attribute='name') %}
+                <div style="padding: 12px 14px 4px;">
+                    <div class="font-label" style="font-size: 9px; color: var(--bone-dim);">{{ subtopic.name }}</div>
+                </div>
+                {% for concept in subtopic.concepts | sort(attribute='name') %}
+                <a href="/concept/{{ concept.id }}"
+                   style="display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; text-decoration: none; color: var(--bone); border-bottom: 1px solid rgba(0,0,0,0.25);">
+                    <span style="font-size: 14px;">{{ concept.name }}</span>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        {% set cstatus = user_statuses.get(concept.id, 'new') %}
+                        {% if cstatus == 'mastered' %}
+                        <span style="display: inline-block; width: 10px; height: 10px; background: var(--gold); border: 1px solid var(--gold-dk); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4);"></span>
+                        {% elif cstatus in ('learning', 'reviewing') %}
+                        <span style="display: inline-block; width: 10px; height: 10px; background: var(--ember); border: 1px solid var(--ember-dk); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4);"></span>
+                        {% else %}
+                        <span style="display: inline-block; width: 10px; height: 10px; background: var(--abyss-4); border: 1px solid var(--abyss-3);"></span>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

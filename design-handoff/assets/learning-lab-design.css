@@ -1,0 +1,631 @@
+/* =====================================================================
+   Learning Lab — Spyro / Crash, PS2 era
+   "A Hero's Tail / Ratchet & Clank" sheen: smoother surfaces, soft
+   ambient light, glossy gem accents, clean readable type.
+   Same color world as the PS1 skin, refined.
+     --abyss   #001026   Deep Ocean Abyss
+     --jungle  #113a1e   Deep Jungle Greenery
+   ===================================================================== */
+
+:root {
+  /* Base */
+  --abyss:    #06182e;
+  --abyss-2:  #0b2138;
+  --abyss-3:  #123150;
+  --abyss-4:  #1d456b;
+
+  --jungle:   #113a1e;
+  --jungle-2: #1c5430;
+  --moss:     #3aa84e;
+  --moss-2:   #6fe98a;
+
+  /* Accents — era-correct gem palette */
+  --gold:     #ffc23c;   /* Spyro gem yellow */
+  --gold-dk:  #b27d14;
+  --ember:    #ff6a3d;   /* Wumpa / flame */
+  --ember-dk: #aa3a1c;
+  --crystal:  #74ecff;   /* Blue crystal highlight */
+  --crystal-dk:#1d7d97;
+  --rose:     #ff6e98;   /* Rare pink gem */
+  --bone:     #f3edda;   /* primary text on dark */
+  --bone-dim: #9fb0c4;
+  --mist:     #7e94ad;
+  --shadow:   #03101f;
+
+  /* Glass / surface helpers */
+  --hair:     rgba(255,255,255,0.10);
+  --hair-soft:rgba(255,255,255,0.06);
+  --ink:      rgba(0,0,0,0.55);
+
+  --tab-bg:   rgba(8,22,40,0.78);
+  --hud-bg:   #07182c;
+
+  --r-card:   16px;
+  --r-btn:    12px;
+  --r-chip:   999px;
+  --r-input:  11px;
+}
+
+/* ---------- Resets ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+/* Dark base on the root so the page can never fall back to white — the body
+   is transparent (.bg-horizon) so the fixed ambient world layer shows through. */
+html { background-color: var(--abyss); }
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: #0a0e15;
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- Fonts ----------
+   Class names are kept from the PS1 build so the JSX needs no churn;
+   only what they resolve to has changed (bitmap -> clean PS2 type). */
+.font-pixel {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  -webkit-font-smoothing: antialiased;
+}
+.font-label {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.font-display {
+  font-family: 'Baloo 2', 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Ambient screen overlay (was CRT scanlines) ----------
+   PS2 ran on component/progressive scan — no scanlines. We keep the
+   class name but turn it into a soft ambient: gentle top bloom + vignette,
+   intensity driven by the same CSS vars the Tweak controls. */
+.scanlines {
+  background-color: var(--abyss);
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(116,236,255,0.10) 0%, rgba(116,236,255,0) 55%),
+    radial-gradient(140% 120% at 50% 120%, rgba(58,168,78,0.10) 0%, rgba(58,168,78,0) 55%);
+}
+.scanlines::before {
+  /* very faint moving sheen / bloom */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(80% 50% at 50% 0%, rgba(255,255,255, calc(var(--scanline-opacity, 0.05) * 1.1)) 0%, rgba(255,255,255,0) 70%);
+  z-index: 99;
+}
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,2,8, var(--vignette-opacity, 0.45)) 100%);
+  z-index: 99;
+}
+
+/* ---------- Backgrounds ---------- */
+.bg-horizon {
+  /* transparent so the fixed ambient on the .scanlines wrapper shows
+     through and stays put while content scrolls (no gradient seam). */
+  background: transparent;
+}
+.bg-dither-1 { background-color: var(--abyss-2); }
+.bg-dither-jungle { background-color: var(--jungle); }
+
+.bg-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(243,237,218,0.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 14%, rgba(116,236,255,0.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 6%, rgba(159,176,196,0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 38%, rgba(243,237,218,0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 22% 48%, rgba(255,194,60,0.8) 50%, transparent 51%);
+}
+
+/* ---------- Surfaces: glossy glass plate ---------- */
+.bevel {
+  position: relative;
+  background:
+    linear-gradient(168deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 38%),
+    linear-gradient(180deg, var(--abyss-3) 0%, var(--abyss-2) 60%, var(--abyss) 100%);
+  border: 1px solid var(--hair-soft);
+  border-radius: var(--r-card);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.10),
+    inset 0 0 0 1px rgba(255,255,255,0.02),
+    0 14px 28px -18px rgba(0,0,0,0.85),
+    0 3px 8px -4px rgba(0,0,0,0.45);
+}
+
+.bevel-gold {
+  border-color: rgba(255,194,60,0.32);
+  background:
+    linear-gradient(168deg, rgba(255,220,140,0.16) 0%, rgba(255,220,140,0) 42%),
+    linear-gradient(180deg, #2c2310 0%, #1a1408 65%, #120d05 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,225,150,0.30),
+    0 14px 30px -18px rgba(255,170,40,0.30),
+    0 3px 10px -5px rgba(0,0,0,0.5);
+}
+.bevel-jungle {
+  border-color: rgba(111,233,138,0.30);
+  background:
+    linear-gradient(168deg, rgba(140,255,170,0.14) 0%, rgba(140,255,170,0) 42%),
+    linear-gradient(180deg, #143b22 0%, #0d2817 65%, #081a10 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(140,255,170,0.26),
+    0 14px 30px -18px rgba(40,160,70,0.30),
+    0 3px 10px -5px rgba(0,0,0,0.5);
+}
+.bevel-ember {
+  border-color: rgba(255,106,61,0.32);
+  background:
+    linear-gradient(168deg, rgba(255,150,110,0.16) 0%, rgba(255,150,110,0) 42%),
+    linear-gradient(180deg, #341509 0%, #220e05 65%, #170803 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,170,130,0.28),
+    0 14px 30px -18px rgba(220,70,30,0.32),
+    0 3px 10px -5px rgba(0,0,0,0.5);
+}
+.bevel-crystal {
+  border-color: rgba(116,236,255,0.30);
+  background:
+    linear-gradient(168deg, rgba(160,240,255,0.14) 0%, rgba(160,240,255,0) 42%),
+    linear-gradient(180deg, #0c2c38 0%, #08202a 65%, #04141b 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(170,240,255,0.26),
+    0 14px 30px -18px rgba(40,180,210,0.30),
+    0 3px 10px -5px rgba(0,0,0,0.5);
+}
+
+/* Pressed state — gentle push */
+.bevel:active,
+.btn-press:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Buttons: glossy capsule ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.10em;
+  color: var(--bone);
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-btn);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(180deg, var(--abyss-4) 0%, var(--abyss-3) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.22),
+    0 8px 18px -10px rgba(0,0,0,0.7),
+    0 2px 5px -2px rgba(0,0,0,0.5);
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 90ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { filter: brightness(1.06); }
+
+.btn-primary {
+  border-color: rgba(255,220,140,0.55);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 44%),
+    linear-gradient(180deg, #ffd163 0%, var(--gold) 48%, #d6900f 100%);
+  color: #3a2400;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.6),
+    0 10px 22px -10px rgba(255,180,50,0.6),
+    0 3px 8px -3px rgba(0,0,0,0.45);
+}
+.btn-ember {
+  border-color: rgba(255,150,110,0.5);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 44%),
+    linear-gradient(180deg, #ff8255 0%, var(--ember) 48%, #c2431f 100%);
+  color: #2a0a02;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.5),
+    0 10px 22px -10px rgba(255,90,40,0.55),
+    0 3px 8px -3px rgba(0,0,0,0.45);
+}
+.btn-jungle {
+  border-color: rgba(140,255,170,0.5);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 44%),
+    linear-gradient(180deg, #54d06e 0%, var(--moss) 48%, #1c6633 100%);
+  color: #052712;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.45),
+    0 10px 22px -10px rgba(50,180,80,0.55),
+    0 3px 8px -3px rgba(0,0,0,0.45);
+}
+.btn-ghost {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 50%),
+    rgba(255,255,255,0.02);
+  border-color: var(--hair);
+  color: var(--bone-dim);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.08),
+    0 4px 12px -8px rgba(0,0,0,0.6);
+}
+.btn-ghost:hover { color: var(--bone); }
+
+.btn:active {
+  transform: translateY(1px);
+  filter: brightness(0.98);
+  box-shadow:
+    inset 0 1px 2px 0 rgba(0,0,0,0.35),
+    0 3px 8px -6px rgba(0,0,0,0.6) !important;
+}
+
+/* ---------- Chip / status pill ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-chip);
+  background: rgba(255,255,255,0.05);
+  color: var(--bone);
+  box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.10);
+}
+.chip-gold   { background: rgba(255,194,60,0.14);  color: #ffd673; border-color: rgba(255,194,60,0.38); }
+.chip-ember  { background: rgba(255,106,61,0.14);  color: #ff9270; border-color: rgba(255,106,61,0.38); }
+.chip-jungle { background: rgba(111,233,138,0.14); color: var(--moss-2); border-color: rgba(111,233,138,0.36); }
+.chip-crystal{ background: rgba(116,236,255,0.14); color: var(--crystal); border-color: rgba(116,236,255,0.36); }
+.chip-mist   { background: rgba(126,148,173,0.12); color: var(--mist); border-color: rgba(126,148,173,0.3); }
+
+/* ---------- Segmented gem health-bar (Spyro) ---------- */
+.gembar {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--hair-soft);
+  border-radius: 7px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+}
+.gembar > i {
+  flex: 1;
+  height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+  display: block;
+}
+.gembar > i.on {
+  background: linear-gradient(180deg, #a6f3ff 0%, var(--crystal) 45%, var(--crystal-dk) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 0 7px rgba(116,236,255,0.5);
+}
+.gembar.gold > i.on {
+  background: linear-gradient(180deg, #ffe7a6 0%, var(--gold) 45%, var(--gold-dk) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 0 7px rgba(255,194,60,0.5);
+}
+.gembar.ember > i.on {
+  background: linear-gradient(180deg, #ffb08a 0%, var(--ember) 45%, var(--ember-dk) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 7px rgba(255,106,61,0.5);
+}
+.gembar.jungle > i.on {
+  background: linear-gradient(180deg, #aef4bd 0%, var(--moss) 45%, var(--jungle-2) 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 0 7px rgba(111,233,138,0.45);
+}
+
+/* ---------- HUD counter ---------- */
+.hud-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Baloo 2', 'Outfit', sans-serif;
+  font-weight: 800;
+  color: var(--bone);
+  font-size: 22px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+}
+.hud-counter .x { font-size: 12px; color: var(--bone-dim); margin: 0 2px; }
+.hud-counter .n { min-width: 1.8ch; text-align: right; }
+
+/* ---------- Banner ("AREA CLEARED" / section header) ---------- */
+.banner {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  padding: 11px 26px;
+  font-family: 'Baloo 2', 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #3a2400;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 46%),
+    linear-gradient(180deg, #ffd163 0%, var(--gold) 50%, #d6900f 100%);
+  border: 1px solid rgba(255,225,150,0.6);
+  border-radius: 14px;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.7),
+    0 12px 26px -12px rgba(255,180,50,0.7),
+    0 4px 10px -4px rgba(0,0,0,0.4);
+}
+
+/* ---------- Lore "scroll" panel for theory text ---------- */
+.scroll {
+  background:
+    linear-gradient(180deg, #fbf4dd 0%, #efe2bd 100%);
+  color: #34280f;
+  border: 1px solid #d8c699;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.7),
+    0 14px 28px -18px rgba(0,0,0,0.7);
+  padding: 20px;
+  line-height: 1.6;
+}
+.scroll h2, .scroll h3 {
+  font-family: 'Baloo 2', 'Outfit', sans-serif;
+  font-weight: 700;
+  color: #5a3c10;
+  letter-spacing: 0;
+}
+.scroll h2 { font-size: 24px; margin: 4px 0 8px; }
+.scroll h3 { font-size: 19px; margin: 16px 0 4px; }
+.scroll p  { margin: 0 0 11px; font-size: 14.5px; }
+.scroll ul { margin: 0 0 11px; padding-left: 20px; font-size: 14.5px; }
+.scroll li { margin: 0 0 5px; }
+.scroll strong { color: #2a1d05; }
+.scroll blockquote {
+  margin: 13px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--ember);
+  background: rgba(255,106,61,0.07);
+  border-radius: 0 8px 8px 0;
+  color: #5a3c10;
+  font-style: italic;
+}
+
+/* ---------- Form fields ---------- */
+.input {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(0,0,0,0.30);
+  color: var(--bone);
+  border: 1px solid var(--hair);
+  border-radius: var(--r-input);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+  outline: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.input::placeholder { color: var(--mist); }
+.input:focus {
+  border-color: var(--crystal);
+  box-shadow:
+    inset 0 1px 3px rgba(0,0,0,0.5),
+    0 0 0 3px rgba(116,236,255,0.18);
+}
+.textarea { resize: vertical; min-height: 140px; line-height: 1.55; }
+
+/* ---------- Section title ---------- */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,194,60,0.5) 0%, rgba(255,194,60,0) 100%);
+}
+
+/* ---------- Tab bar (glassy) ---------- */
+.tabbar {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  background: var(--tab-bg);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  border-top: 1px solid var(--hair);
+  box-shadow: 0 -8px 24px -12px rgba(0,0,0,0.6);
+  padding: 8px 6px 10px;
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 2px 4px;
+  background: transparent;
+  border: 0;
+  color: #5e7794;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 120ms ease;
+}
+.tab.active { color: var(--gold); }
+.tab.active::before {
+  content: "";
+  position: absolute;
+  top: -9px; left: 50%; transform: translateX(-50%);
+  width: 30px; height: 4px;
+  border-radius: 3px;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(255,194,60,0.85);
+}
+
+/* ---------- Misc ---------- */
+.divider-dotted {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(159,176,196,0) 0%, rgba(159,176,196,0.3) 50%, rgba(159,176,196,0) 100%);
+}
+
+/* ============================================================
+   Tweak: BIOME — shifts the ambient light of the world.
+   data-biome lives on the .scanlines wrapper.
+   ============================================================ */
+.scanlines[data-biome="jungle"] {
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(116,236,255,0.10) 0%, rgba(116,236,255,0) 55%),
+    radial-gradient(140% 120% at 50% 120%, rgba(58,168,78,0.14) 0%, rgba(58,168,78,0) 55%);
+}
+.scanlines[data-biome="abyss"] {
+  background-color: #04101f;
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(116,236,255,0.12) 0%, rgba(116,236,255,0) 55%),
+    radial-gradient(140% 120% at 50% 120%, rgba(20,80,120,0.16) 0%, rgba(20,80,120,0) 55%);
+}
+.scanlines[data-biome="lava"] {
+  background-color: #1a0a08;
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,160,90,0.14) 0%, rgba(255,160,90,0) 55%),
+    radial-gradient(140% 120% at 50% 120%, rgba(200,50,20,0.18) 0%, rgba(200,50,20,0) 55%);
+}
+.scanlines[data-biome="frost"] {
+  background-color: #061421;
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(180,240,255,0.16) 0%, rgba(180,240,255,0) 55%),
+    radial-gradient(140% 120% at 50% 120%, rgba(80,140,200,0.16) 0%, rgba(80,140,200,0) 55%);
+}
+
+/* ============================================================
+   Tweak: LOUDNESS — depth + glow of the chrome.
+   ============================================================ */
+[data-loudness="whisper"] .bevel {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.06),
+    0 8px 18px -16px rgba(0,0,0,0.7);
+}
+[data-loudness="whisper"] .btn {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.14),
+    0 4px 10px -8px rgba(0,0,0,0.6);
+}
+[data-loudness="whisper"] .banner {
+  font-size: 19px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.5),
+    0 6px 14px -10px rgba(255,180,50,0.4);
+}
+[data-loudness="whisper"] .tab.active::before { box-shadow: 0 0 5px rgba(255,194,60,0.5); }
+[data-loudness="whisper"] .smooth-icon { filter: drop-shadow(0 1px 1px rgba(0,0,0,0.4)) !important; }
+
+[data-loudness="arcade"] .bevel {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.14),
+    0 22px 40px -20px rgba(0,0,0,0.9),
+    0 6px 16px -6px rgba(0,0,0,0.5);
+}
+[data-loudness="arcade"] .btn-primary {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.6),
+    0 14px 30px -10px rgba(255,180,50,0.8),
+    0 4px 10px -3px rgba(0,0,0,0.5);
+}
+[data-loudness="arcade"] .btn-ember {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.5),
+    0 14px 30px -10px rgba(255,90,40,0.8);
+}
+[data-loudness="arcade"] .btn-jungle {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.45),
+    0 14px 30px -10px rgba(50,180,80,0.8);
+}
+[data-loudness="arcade"] .banner {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255,255,255,0.7),
+    0 16px 34px -12px rgba(255,180,50,0.9);
+}
+[data-loudness="arcade"] .tab.active::before {
+  height: 5px;
+  box-shadow: 0 0 16px rgba(255,194,60,1);
+}
+[data-loudness="arcade"] .smooth-icon {
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5)) drop-shadow(0 0 8px rgba(255,194,60,0.35)) !important;
+}
+
+/* ---------- Animations ---------- */
+@keyframes sparkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.sparkle { animation: sparkle 1.6s ease-in-out infinite; }
+
+@keyframes flicker { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .9; transform: scale(1.05); } }
+.flicker { animation: flicker 1.6s ease-in-out infinite; transform-origin: center bottom; }
+
+/* Hide scrollbars but keep scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Smooth, anti-aliased icons (no more pixel grid) */
+.pixel-icon, .pixel-icon * { shape-rendering: auto; image-rendering: auto; }
+.smooth-icon { filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); }
+
+/* =====================================================================
+   App-compat shims — class names the Jinja templates rely on that the
+   prototype expressed inline. Names kept identical to the prior skin.
+   ===================================================================== */
+
+/* Fixed full-viewport ambient layer. The .scanlines class (above) paints
+   the biome washes + bloom + vignette; this pins that layer behind all
+   content so it never seams while the page scrolls. */
+.bg-horizon-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* HUD number readout — big stat / score digits. Was a VT323 bitmap face;
+   now clean Baloo 2 with a soft drop shadow to match the PS2 type system. */
+.hud-num {
+  font-family: 'Baloo 2', 'Outfit', sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.45);
+}
+.hud-num-sm { text-shadow: 0 1px 3px rgba(0,0,0,0.40); }
+
+/* Loading placeholder pulse (HTMX theory fetch) */
+@keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+.loading-pulse { animation: pulse-slow 1.5s ease-in-out infinite; }

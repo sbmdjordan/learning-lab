@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In — Learning Lab</title>
+    <link rel="icon" type="image/png" href="../assets/learning-lab-logo.png">
+    <link rel="apple-touch-icon" href="../assets/icon-v3-512.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Learning Lab">
+    <meta name="theme-color" content="#06182e">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/learning-lab-design.css">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+        .htmx-indicator { display: none; }
+        .htmx-request .htmx-indicator { display: inline-block; }
+        .htmx-request.htmx-indicator { display: inline-block; }
+        [x-cloak] { display: none !important; }
+        @keyframes pulse-slow { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+        .loading-pulse { animation: pulse-slow 1.5s ease-in-out infinite; }
+
+        /* Theory content (AI-generated prose) stays light-on-dark for legibility.
+           Lives inside a .bevel card on theory screens, NOT inside a .scroll parchment. */
+        .theory-content h2 { font-family: 'Baloo 2', 'Outfit', sans-serif; font-weight: 700; font-size: 23px; color: var(--gold); margin: 4px 0 8px; letter-spacing: 0; }
+        .theory-content h3 { font-family: 'Baloo 2', 'Outfit', sans-serif; font-weight: 700; font-size: 19px; color: var(--gold); margin: 16px 0 4px; letter-spacing: 0; }
+        .theory-content p  { margin-bottom: 10px; line-height: 1.65; font-size: 15px; color: var(--bone); }
+        .theory-content ul, .theory-content ol { margin: 0 0 10px; padding-left: 20px; font-size: 15px; color: var(--bone); }
+        .theory-content li { margin: 0 0 4px; }
+        .theory-content strong { color: #fffbe6; font-weight: 600; }
+        .theory-content blockquote { border-left: 3px solid var(--ember); padding: 6px 12px; margin: 12px 0; color: var(--bone-dim); font-style: italic; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // PS2-era gem palette
+                        abyss:   { DEFAULT: '#06182e', 2: '#0b2138', 3: '#123150', 4: '#1d456b' },
+                        jungle:  { DEFAULT: '#113a1e', 2: '#1c5430' },
+                        moss:    { DEFAULT: '#3aa84e', 2: '#6fe98a' },
+                        gold:    { DEFAULT: '#ffc23c', dk: '#b27d14' },
+                        ember:   { DEFAULT: '#ff6a3d', dk: '#aa3a1c' },
+                        crystal: { DEFAULT: '#74ecff', dk: '#1d7d97' },
+                        rose:    '#ff6e98',
+                        bone:    { DEFAULT: '#f3edda', dim: '#9fb0c4' },
+                        mist:    '#7e94ad',
+                        shadow:  '#03101f',
+                    },
+                    fontFamily: {
+                        pixel:   ['Outfit', 'system-ui', 'sans-serif'],
+                        display: ['Baloo 2', 'Outfit', 'system-ui', 'sans-serif'],
+                        sans:    ['Outfit', 'system-ui', 'sans-serif'],
+                    },
+                    borderRadius: { bevel: '16px' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full text-bone bg-horizon" data-loudness="standard" hx-boost="true">
+    <!-- Ambient world layer — fixed to viewport, behind everything (z-index: -1).
+         .scanlines paints the biome light washes + bloom + vignette; biome baked to jungle. -->
+    <div class="bg-horizon-layer scanlines" data-biome="jungle" aria-hidden="true"></div>
+
+    <!-- Top bar -->
+    <nav style="background: var(--tab-bg); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); border-bottom: 1px solid var(--hair); box-shadow: 0 8px 24px -12px rgba(0,0,0,0.6); position: sticky; top: 0; z-index: 50;">
+        <div style="max-width: 640px; margin: 0 auto; padding: 0 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 48px;">
+                <a href="/" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <path d="M12 0.5 L13.7 10.3 L23.5 12 L13.7 13.7 L12 23.5 L10.3 13.7 L0.5 12 L10.3 10.3 Z" fill="#5a3a0e"/>
+  <path d="M12 2.5 L13.2 10.8 L21.5 12 L13.2 13.2 L12 21.5 L10.8 13.2 L2.5 12 L10.8 10.8 Z" fill="#f5b324"/>
+  <circle cx="12" cy="12" r="3" fill="#fbe070"/>
+  <circle cx="12" cy="12" r="1.2" fill="#fff8d6"/>
+</svg>
+                    <span class="font-pixel" style="font-size: 11px; color: var(--gold); text-shadow: 0 1px 3px rgba(0,0,0,0.40); letter-spacing: 0.08em;">LEARNING LAB</span>
+                </a>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main content -->
+    <main style="max-width: 640px; margin: 0 auto; padding: 16px 16px 88px; position: relative; z-index: 1;">
+        
+<div style="max-width: 360px; margin: 24px auto 0; text-align: center;">
+    <div class="flicker" style="display: inline-block; margin-bottom: 14px;">
+        <svg viewBox="0 0 24 24" width="88" height="88" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); flex-shrink:0;">
+  <path d="M12 0.5 L13.7 10.3 L23.5 12 L13.7 13.7 L12 23.5 L10.3 13.7 L0.5 12 L10.3 10.3 Z" fill="#5a3a0e"/>
+  <path d="M12 2.5 L13.2 10.8 L21.5 12 L13.2 13.2 L12 21.5 L10.8 13.2 L2.5 12 L10.8 10.8 Z" fill="#f5b324"/>
+  <circle cx="12" cy="12" r="3" fill="#fbe070"/>
+  <circle cx="12" cy="12" r="1.2" fill="#fff8d6"/>
+</svg>
+    </div>
+    <h1 class="font-display" style="font-size: 44px; color: var(--gold); text-shadow: 0 3px 7px rgba(0,0,0,0.45); margin: 0; line-height: 1;">LEARNING LAB</h1>
+    <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin-top: 10px;">Log in to continue learning</p>
+</div>
+
+<div class="bevel" style="max-width: 360px; margin: 22px auto 0; padding: 18px;">
+    
+
+    <form method="POST" action="/login" style="display: flex; flex-direction: column; gap: 14px;">
+        <div>
+            <label for="email" class="font-label" style="display: block; font-size: 10px; color: var(--gold); margin-bottom: 6px;">Email</label>
+            <input type="email" name="email" id="email" required autocomplete="email" class="input">
+        </div>
+        <div>
+            <label for="password" class="font-label" style="display: block; font-size: 10px; color: var(--gold); margin-bottom: 6px;">Password</label>
+            <input type="password" name="password" id="password" required autocomplete="current-password" class="input">
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top: 4px;">Log In</button>
+    </form>
+</div>
+
+<p style="text-align: center; font-size: 13px; color: var(--bone-dim); margin: 18px 0 0;">
+    Don't have an account? <a href="/register" style="color: var(--gold); text-decoration: none; font-weight: 600;">Sign up</a>
+</p>
+
+
+        
+    </main>
+
+    
+
+    <!-- Bottom tab bar -->
+</body>
+</html>

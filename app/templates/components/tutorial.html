@@ -1,0 +1,117 @@
+{% import 'components/icons.html' as icons %}
+<!-- Tutorial overlay -->
+<div x-data="{ step: 0, open: {{ 'true' if show_tutorial is defined and show_tutorial else 'false' }} }"
+     x-show="open"
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0"
+     x-transition:enter-end="opacity-100"
+     x-transition:leave="transition ease-in duration-150"
+     x-transition:leave-start="opacity-100"
+     x-transition:leave-end="opacity-0"
+     x-cloak
+     @open-tutorial.window="open = true; step = 0"
+     class="fixed inset-0"
+     style="z-index: 200; display: flex; align-items: center; justify-content: center; background: rgba(0,4,14,0.78); padding: 16px;">
+
+    <div class="bevel"
+         style="background: var(--abyss-2); max-width: 380px; width: 100%; max-height: 78vh; display: flex; flex-direction: column; overflow: hidden;"
+         @click.outside="null">
+
+        <!-- Progress dots -->
+        <div style="display: flex; justify-content: center; gap: 6px; padding-top: 16px; flex-shrink: 0;">
+            <template x-for="i in 4">
+                <div style="width: 8px; height: 8px; border: 1px solid var(--abyss);"
+                     :style="step >= i - 1 ? 'background: var(--gold); box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4);' : 'background: var(--abyss-3);'"></div>
+            </template>
+        </div>
+
+        <!-- Slide content -->
+        <div style="padding: 18px 22px; flex: 1; overflow-y: auto;">
+
+            <!-- Slide 0: Welcome -->
+            <div x-show="step === 0" style="text-align: center;">
+                <div style="display: inline-block;">{{ icons.icon('spark', size=56, tone='gold') }}</div>
+                <h2 class="font-display" style="font-size: 26px; color: var(--gold); margin: 10px 0 8px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Welcome to Learning Lab!</h2>
+                <p style="font-size: 13px; color: var(--bone); line-height: 1.6; margin: 0;">
+                    Master mental models and big ideas across physics, economics, psychology, and more — using <strong style="color: var(--gold);">active learning</strong> techniques proven by science.
+                </p>
+            </div>
+
+            <!-- Slide 1: How a session works -->
+            <div x-show="step === 1">
+                <h2 class="font-display" style="font-size: 22px; color: var(--gold); text-align: center; margin: 0 0 14px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Each Session</h2>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    {% for step_num, label, desc in [
+                        (1, 'Read', 'a bite-sized summary, with a full deep-dive available'),
+                        (2, 'Apply', 'a short exercise to use the concept'),
+                        (3, 'Quiz', '5 quick questions to test your understanding'),
+                        (4, 'Teach back', 'explain it in your own words')
+                    ] %}
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div class="bevel bevel-gold hud-num hud-num-sm" style="width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--gold); flex-shrink: 0; padding: 0;">{{ step_num }}</div>
+                        <div style="font-size: 13px; color: var(--bone);"><strong style="color: var(--gold);">{{ label }}</strong> — {{ desc }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); text-align: center; margin-top: 14px;">EACH SESSION TAKES ABOUT 5–10 MINUTES</p>
+            </div>
+
+            <!-- Slide 2: What you earn -->
+            <div x-show="step === 2">
+                <h2 class="font-display" style="font-size: 22px; color: var(--gold); text-align: center; margin: 0 0 14px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">What You Earn</h2>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div class="bevel bevel-jungle" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        {{ icons.icon('scroll', size=28, tone='jungle') }}
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--moss-2);">ACTION CHALLENGES</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">Real-world tasks after every session</div>
+                        </div>
+                    </div>
+                    <div class="bevel bevel-crystal" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        {{ icons.icon('book', size=28, tone='crystal') }}
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--crystal);">PLAYBOOK CARDS</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">Score 70%+ to collect actionable rules</div>
+                        </div>
+                    </div>
+                    <div class="bevel bevel-gold" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        {{ icons.icon('trophy', size=28, tone='gold') }}
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--gold);">TROPHIES</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">Earn achievements as you hit milestones</div>
+                        </div>
+                    </div>
+                    <div class="bevel bevel-ember" style="padding: 10px; display: flex; align-items: flex-start; gap: 10px;">
+                        {{ icons.icon('chart', size=28, tone='ember') }}
+                        <div>
+                            <div class="font-label" style="font-size: 10px; color: var(--ember);">LEADERBOARD</div>
+                            <div style="font-size: 12px; color: var(--bone); margin-top: 2px;">See how you rank against other learners</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); text-align: center; margin-top: 12px;">USE THE TABS AT THE BOTTOM TO EXPLORE</p>
+            </div>
+
+            <!-- Slide 3: Get started -->
+            <div x-show="step === 3" style="text-align: center;">
+                <div style="display: inline-block;">{{ icons.icon('star', size=64, tone='gold') }}</div>
+                <h2 class="font-display" style="font-size: 26px; color: var(--gold); margin: 10px 0 8px; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">You're all set!</h2>
+                <p style="font-size: 13px; color: var(--bone); line-height: 1.6; margin: 0;">
+                    Pick your first concept and start learning. The more you study, the smarter you get — and it compounds.
+                </p>
+            </div>
+        </div>
+
+        <!-- Footer buttons -->
+        <div style="padding: 0 22px 18px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; gap: 10px;">
+            <button x-show="step > 0" @click="step--" class="btn btn-ghost" style="padding: 8px 14px; font-size: 11px;">Back</button>
+            <div x-show="step === 0"></div>
+            <button x-show="step < 3" @click="step++" class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;">Next ▸</button>
+            <button x-show="step === 3"
+                    @click="fetch('/api/tutorial/complete', {method:'POST'}).catch(()=>{}); open = false"
+                    class="btn btn-primary" style="padding: 8px 16px; font-size: 12px;">
+                Get Started
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Stats — Learning Lab{% endblock %}
+
+{% block content %}
+<div style="display: flex; flex-direction: column; gap: 18px;">
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">PROGRESS</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Your Stats</h1>
+    </div>
+
+    <!-- Overview cards (2x2 on mobile) -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="bevel bevel-gold" style="padding: 14px; display: flex; align-items: center; gap: 10px;">
+            {{ icons.icon('gem', size=32, tone='gold') }}
+            <div>
+                <div class="hud-num" style="font-size: 22px; color: var(--gold); text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">{{ mastered }}</div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 4px 0 0;">MASTERED</p>
+            </div>
+        </div>
+        <div class="bevel bevel-ember" style="padding: 14px; display: flex; align-items: center; gap: 10px;">
+            {{ icons.icon('spark', size=32, tone='ember') }}
+            <div>
+                <div class="hud-num" style="font-size: 22px; color: var(--ember); text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">{{ learning + reviewing }}</div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 4px 0 0;">IN PROGRESS</p>
+            </div>
+        </div>
+        <div class="bevel bevel-crystal" style="padding: 14px; display: flex; align-items: center; gap: 10px;">
+            {{ icons.icon('scroll', size=32, tone='crystal') }}
+            <div>
+                <div class="hud-num" style="font-size: 22px; color: var(--crystal); text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">{{ completed_sessions }}</div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 4px 0 0;">SESSIONS</p>
+            </div>
+        </div>
+        <div class="bevel bevel-jungle" style="padding: 14px; display: flex; align-items: center; gap: 10px;">
+            {{ icons.icon('flame', size=32, tone='jungle') }}
+            <div>
+                <div class="hud-num" style="font-size: 22px; color: var(--moss-2); text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">{{ study_days }}</div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 4px 0 0;">STUDY DAYS</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Average Scores -->
+    {% if avg_quiz or avg_activity or avg_teachback %}
+    <div>
+        <div class="section-title" style="margin-bottom: 10px;"><span>Average Scores</span></div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+            {% for label, score in [('Quiz', avg_quiz), ('Activity', avg_activity), ('Teach-Back', avg_teachback)] %}
+            <div class="bevel" style="padding: 14px; text-align: center;">
+                <div class="hud-num" style="font-size: 22px; color: {% if score and score >= 80 %}var(--gold){% elif score and score >= 60 %}var(--ember){% elif score %}#ff7676{% else %}var(--bone-dim){% endif %}; text-shadow: 0 2px 5px rgba(0,0,0,0.40); line-height: 1;">{{ score if score else '—' }}{% if score %}%{% endif %}</div>
+                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 8px 0 0;">{{ label | upper }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Discipline Breakdown -->
+    <div>
+        <div class="section-title" style="margin-bottom: 10px;"><span>By Discipline</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for d in discipline_stats %}
+            <div class="bevel" style="padding: 14px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 18px;">{{ d.icon }}</span>
+                        <span style="font-size: 14px; color: var(--bone); font-weight: 600;">{{ d.name }}</span>
+                    </div>
+                    <div class="font-label" style="display: flex; align-items: center; gap: 8px; font-size: 9px;">
+                        <span style="color: var(--gold);">{{ d.mastered }} MASTERED</span>
+                        <span style="color: var(--bone-dim);">/ {{ d.total }}</span>
+                    </div>
+                </div>
+                {% if d.total %}
+                <div class="gembar gold">
+                    {% set filled = ((d.mastered / d.total) * 14) | round(0) | int %}
+                    {% set learning_filled = ((d.learning / d.total) * 14) | round(0) | int %}
+                    {% for i in range(14) %}
+                    <i class="{% if i < filled %}on{% elif i < filled + learning_filled %}on{% endif %}" {% if i >= filled and i < filled + learning_filled %}style="background: linear-gradient(180deg, var(--ember) 0%, var(--ember-dk) 100%) !important;"{% endif %}></i>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Recent Sessions -->
+    {% if recent_sessions %}
+    <div>
+        <div class="section-title" style="margin-bottom: 10px;"><span>Recent Sessions</span></div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            {% for session in recent_sessions %}
+            <div class="bevel" style="padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+                <div style="min-width: 0;">
+                    <div style="font-size: 14px; color: var(--bone); font-weight: 600;">{{ session.concept.name }}</div>
+                    <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 3px 0 0;">{{ session.concept.discipline.name | upper }} · {{ session.completed_at.strftime('%b %d') | upper }}</p>
+                </div>
+                {% if session.composite_score is not none %}
+                {% set s = session.composite_score | round(0) | int %}
+                <div class="hud-num" style="font-size: 16px; color: {% if s >= 80 %}var(--gold){% elif s >= 60 %}var(--ember){% else %}#ff7676{% endif %}; text-shadow: 0 1px 3px rgba(0,0,0,0.40);">{{ s }}%</div>
+                {% else %}
+                <div class="font-label" style="font-size: 9px; color: var(--bone-dim);">—</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Empty state -->
+    {% if completed_sessions == 0 %}
+    <div style="text-align: center; padding: 32px 0;">
+        {{ icons.icon('chart', size=64, tone='crystal') }}
+        <h2 class="font-display" style="font-size: 22px; color: var(--bone); margin: 12px 0 4px;">No sessions yet</h2>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 0;">Complete your first learning session to start tracking progress.</p>
+        <a href="/" class="btn btn-primary" style="margin-top: 14px;">Start Learning</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

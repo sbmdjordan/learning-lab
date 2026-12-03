@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/learner.db
+*.db-journal
+.DS_Store
+
+# Claude Design handoff bundles + extracted prototypes — reference only, not for deploy
+Learning Lab Redesign*.zip
+Learning Lab Redesign*/
+learning-lab-design-share/
+learning-lab-design-handoff/
+learning-lab-handoff*/

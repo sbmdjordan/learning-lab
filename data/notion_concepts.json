@@ -1,0 +1,596 @@
+{
+  "Microeconomics": {
+    "Externalities & Second-Order Effects": [
+      "Positive vs negative externalities",
+      "Tragedy of the commons",
+      "Unintended consequences"
+    ],
+    "Marginal Thinking": [
+      "Marginal benefit vs total benefit",
+      "Sunk cost fallacy",
+      "Opportunity cost",
+      "Marginal cost vs average cost"
+    ],
+    "Supply, Demand & Prices": [
+      "Supply vs Demand",
+      "Price equilibrium",
+      "Marginal buyer & marginal seller",
+      "Price elasticity",
+      "Substitutes vs complements"
+    ],
+    "Costs, Scale & Moats": [
+      "Network effects",
+      "Economies of scale",
+      "Fixed vs variable costs",
+      "Switching costs"
+    ],
+    "Information & Asymmetry": [
+      "Signaling vs screening",
+      "Trust and verification",
+      "Information asymmetry",
+      "Reputation effects"
+    ],
+    "Incentives & Behavior": [
+      "Principal–agent problem",
+      "Adverse selection",
+      "Moral hazard",
+      "Incentives (explicit vs implicit)"
+    ],
+    "Market Structures": [
+      "Monopoly",
+      "Oligopoly",
+      "Monopolistic competition",
+      "Perfect competition"
+    ],
+    "Game Theory": [
+      "Prisoner’s Dilemma",
+      "Tit-for-tat strategies",
+      "Repeated games vs one-shot games",
+      "Cooperation vs defection"
+    ],
+    "Evolutionary Markets": [
+      "Creative destruction",
+      "Survival of incentives, not intentions",
+      "Competition as discovery"
+    ],
+    "Time, Risk & Uncertainty": [
+      "Risk vs uncertainty",
+      "Expected value thinking",
+      "Discounting the future"
+    ]
+  },
+  "Persuasion": {
+    "Simplicity & Clarity": [
+      "Reduction, not addition",
+      "One clear takeaway",
+      "Cognitive ease"
+    ],
+    "Status & Social Positioning": [
+      "Status gain vs status threat",
+      "Dominance vs prestige",
+      "Association and signaling"
+    ],
+    "Emotional Drivers": [
+      "Relief, hope, safety",
+      "Fear vs desire",
+      "Pain avoidance > pleasure seeking"
+    ],
+    "Resistance & Reactance": [
+      "Choice illusion",
+      "Autonomy preservation",
+      "Psychological reactance"
+    ],
+    "Trust & Credibility": [
+      "Alignment of incentives (skin in the game)",
+      "Track record and proof",
+      "Authority vs authenticity"
+    ],
+    "Timing & Readiness": [
+      "Cognitive load",
+      "Emotional state",
+      "Readiness to change"
+    ],
+    "Framing & Context": [
+      "Defaults and anchoring",
+      "Loss framing vs gain framing",
+      "Contrast effects"
+    ],
+    "Social Proof & Imitation": [
+      "Group norms",
+      "Popularity as validation",
+      "Authority imitation"
+    ],
+    "Incentives": [
+      "Short-term vs long-term incentives",
+      "Personal gain vs personal loss",
+      "Explicit vs hidden incentives"
+    ],
+    "Beliefs & Identity": [
+      "Identity-protective cognition",
+      "Belief as self-image",
+      "Ego defense mechanisms"
+    ]
+  },
+  "Computers": {
+    "Logic & Boolean Operations": [
+      "Conditional logic",
+      "AND / OR / NOT",
+      "Why all software reduces to logic gates",
+      "Truth tables (conceptually, not mathematically)"
+    ],
+    "Abstraction Layers": [
+      "Black boxes and why they work",
+      "APIs as contracts",
+      "Why abstraction leaks (and causes bugs)",
+      "Layers (hardware → OS → applications)"
+    ],
+    "Algorithms": [
+      "Trade-offs: speed vs memory vs accuracy",
+      "Time complexity (fast vs slow growth, not formulas)",
+      "Why some problems scale badly",
+      "Algorithms as step-by-step rules"
+    ],
+    "Leverage & Automation": [
+      "Automation of judgment vs labor",
+      "Software as permissionless leverage",
+      "Zero marginal cost of replication",
+      "Winner-take-most dynamics"
+    ],
+    "Networking": [
+      "Why networks fail differently than computers",
+      "Clients vs servers",
+      "Centralised vs distributed systems",
+      "Packets, latency, bandwidth (conceptually)"
+    ],
+    "Hardware vs Software": [
+      "Why software is leverage",
+      "Why hardware is capital-intensive",
+      "\nHardware as a fixed machine",
+      "\nSoftware as instructions"
+    ],
+    "Memory & Storage": [
+      "Memory (RAM) vs storage (disk)",
+      "Caching as a universal pattern",
+      "Why “access time” matters more than size",
+      "Speed vs persistence trade-off"
+    ],
+    "Computation": [
+      "Why computers are symbol manipulators, not “thinkers”",
+      "What computation is (input → processing → output)",
+      "Deterministic vs non-deterministic processes",
+      "Limits of computation (some problems are unsolvable)"
+    ],
+    "Determinism, Errors & Edge Cases": [
+      "Edge cases and why they matter",
+      "Deterministic machines in a non-deterministic world",
+      "Why software is never “done”",
+      "Errors, bugs, undefined behavior"
+    ],
+    "Binary & Information Representation": [
+      "Lossless vs lossy representation",
+      "Binary (0 / 1) as the foundation",
+      "How numbers, text, images, sound become bits",
+      "Information vs meaning"
+    ]
+  },
+  "Ethics": {
+    "Self-Interest vs Altruism": [
+      "Altruism under constraint",
+      "When altruism breaks systems",
+      "Enlightened self-interest"
+    ],
+    "Consequences vs Intentions": [
+      "Outcomes-based thinking",
+      "Intention-based thinking",
+      "Unintended consequences"
+    ],
+    "Moral Trade-offs": [
+      "Lesser-evil decisions",
+      "Competing goods",
+      "No-win scenarios"
+    ],
+    "Incentives & Moral Behavior": [
+      "Skin in the game",
+      "Why “good people” do bad things",
+      "Moral behavior under pressure",
+      "Incentives vs stated values"
+    ],
+    "Rule-Based vs Principle-Based Ethics": [
+      "Edge cases",
+      "Rules (“always / never”)",
+      "Bureaucratic morality",
+      "Principles (context-sensitive)"
+    ],
+    "Time Horizon in Ethics": [
+      "Delayed consequences",
+      "Sustainability of behavior",
+      "Immediate harm vs long-term benefit"
+    ],
+    "Power & Ethics": [
+      "Power asymmetry",
+      "Moral hypocrisy",
+      "Selective enforcement",
+      "Rules for the powerful vs powerless"
+    ],
+    "Responsibility & Agency": [
+      "Collective responsibility",
+      "Individual responsibility",
+      "Diffusion of responsibility",
+      "“Just following orders”"
+    ],
+    "Signaling vs Actual Virtue\n": [
+      "Public virtue vs private behavior",
+      "Reputation vs integrity",
+      "Moral signaling"
+    ],
+    "Reciprocity & Fairness": [
+      "Tit-for-tat behavior",
+      "Free riders",
+      "Fair exchange",
+      "Cooperation vs exploitation"
+    ]
+  },
+  "Chemistry": {
+    "Energy in Chemistry": [
+      "Activation energy",
+      "Endothermic vs exothermic reactions",
+      "Endothermic vs exothermic reactions"
+    ],
+    "Solutions & Concentration": [
+      "Solvent vs solute",
+      "Concentration (qualitative, not math-heavy)",
+      "Solubility"
+    ],
+    "Atoms & Atomic Structure": [
+      "Protons, neutrons, electrons",
+      "Atomic number vs atomic mass",
+      "Electron shells & valence electrons"
+    ],
+    "Rate of Reactions (Kinetics – intuition only)\n": [
+      "Catalysts",
+      "Factors affecting reaction speed (temperature, concentration, surface area)"
+    ],
+    "The Periodic Table": [
+      "Electronegativity trends",
+      "Metals vs non-metals",
+      "Reactivity trends",
+      "Periods vs groups"
+    ],
+    "Acids, Bases & pH": [
+      "What acids and bases are",
+      "Neutralisation",
+      "pH scale"
+    ],
+    "States of Matter": [
+      "Phase changes",
+      "Temperature & pressure effects",
+      "Temperature & pressure effects"
+    ],
+    "Molecules & Compounds": [
+      "Chemical formulas",
+      "Intermolecular forces (hydrogen bonding, etc.)",
+      "Molecular structure"
+    ],
+    "Chemical Bonds": [
+      "Covalent bonds",
+      "Ionic bonds",
+      "Metallic bonds",
+      "Bond polarity"
+    ],
+    "Chemical Reactions": [
+      "Reactants vs products",
+      "Energy changes in reactions",
+      "Reaction types (synthesis, decomposition, etc.)",
+      "Conservation of mass"
+    ]
+  },
+  "Physics": {
+    "Matter & Atoms": [
+      "States of matter",
+      "Bonding and structure",
+      "Forces between particles",
+      "Atoms & particles"
+    ],
+    "Motion & Change": [
+      "Motion (position, velocity, acceleration)",
+      "Inertia",
+      "\nNewton’s Laws (especially the intuition, not formulas)\n",
+      "Force"
+    ],
+    "Waves & Oscillations": [
+      "Frequency & wavelength",
+      "Harmonics",
+      "Resonance",
+      "Waves vs particles"
+    ],
+    "Unification": [
+      "Forces as manifestations of deeper rules",
+      "Simplicity under complexity",
+      "Fewer laws explaining more phenomena"
+    ],
+    "Quantum Reality": [
+      "Probability, not certainty",
+      "Quantization",
+      "Observation affects outcomes",
+      "Uncertainty"
+    ],
+    "Energy": [
+      "Conservation of energy",
+      "Kinetic vs potential energy",
+      "Energy transfer and transformation",
+      "Energy as the ability to do work"
+    ],
+    "Momentum & Conservation Laws": [
+      "Closed vs open systems",
+      "Momentum",
+      "Conservation of momentum"
+    ],
+    "Entropy & Thermodynamics": [
+      "Heat vs temperature",
+      "Irreversibility",
+      "Entropy (disorder / energy spread)",
+      "Efficiency limits"
+    ],
+    "Time & Space": [
+      "Time as a dimension",
+      "Relativity (conceptual, not mathematical)",
+      "Reference frames",
+      "Space as a framework for motion"
+    ],
+    "Electricity & Magnetism": [
+      "Current vs voltage",
+      "Electromagnetic force",
+      "Electric charge",
+      "Fields (electric & magnetic)"
+    ]
+  },
+  "Algorithms": {
+    "Discrete Mathematics": [
+      "Relations",
+      "Sequences",
+      "Sets",
+      "Basic combinatorics (counting possibilities)",
+      "Functions (again, but more formally)",
+      "Graphs (nodes + edges)",
+      "Trees",
+      "Basic proofs / reasoning"
+    ],
+    "Programming Fundamentals": [
+      "Recursion (very important later)",
+      "Variables & state",
+      "Loops (for / while)",
+      "Functions",
+      "Data types (numbers, strings, booleans)",
+      "Conditionals (if / else)"
+    ],
+    "Basic Arithmetic & Logic": [
+      "Multiplication as repeated addition",
+      "Comparisons (> < =)",
+      "Division as grouping",
+      "If-this-then-that reasoning",
+      "Logical thinking: AND / OR / NOT",
+      "Counting, addition, subtraction"
+    ],
+    "Data Structures": [
+      "Trees",
+      "Queues",
+      "Stacks",
+      "Graphs",
+      "Arrays / lists",
+      "Hash tables (maps/dictionaries)"
+    ],
+    "Algorithms (the synthesis layer)": [
+      "Searching (linear, binary)",
+      "Sorting (bubble, merge, quick)",
+      "Divide and conquer",
+      "Recursion-based algorithms",
+      "Greedy algorithms",
+      "Dynamic programming",
+      "Graph algorithms (BFS, DFS, shortest paths)"
+    ],
+    "Algebraic Thinking": [
+      "Simple inequalities",
+      "Variables (x, n)",
+      "Functions as input → output",
+      "Expressions vs equations",
+      "Solving for unknowns"
+    ]
+  },
+  "Math": {
+    "Logic & Reasoning": [
+      "Necessary vs sufficient conditions",
+      "Second-Order Reasoning",
+      "Causation vs Correlation",
+      "Propositions & Statements",
+      "Logical Structure (Argument Form)",
+      "Basic Logical Operators",
+      "Consistency & contradictions",
+      "Assumptions & Hidden Premises",
+      "Logical fallacies",
+      "Deductive vs inductive reasoning",
+      "Validity vs Soundness",
+      "Definitions & Precision"
+    ],
+    "Statistics": [
+      "Correlation vs causation",
+      "Variance & standard deviation",
+      "Sampling bias",
+      "Mean vs median"
+    ],
+    "Exponentials & Compounding": [
+      "Exponential growth",
+      "Compound interest",
+      "Power laws (basic intuition)",
+      "Doubling time"
+    ],
+    "Algebra": [
+      "Linear relationships",
+      "Nonlinear relationships",
+      "Variables & functions",
+      "Solving for an unknown"
+    ],
+    "Optimization": [
+      "Trade-offs",
+      "Constraints",
+      "Maximizing vs satisficing",
+      "Local vs global optimum"
+    ],
+    "Graphs & Visualization": [
+      "Log vs linear scales",
+      "Slopes & rates of change",
+      "Reading graphs"
+    ],
+    "Probability": [
+      "Independence vs dependence",
+      "Base rates",
+      "Probability basics",
+      "Expected value"
+    ],
+    "Arithmetic": [
+      "Percentages",
+      "Ratios & proportions",
+      "Exponents & roots",
+      "Orders of magnitude"
+    ],
+    "Functions": [
+      "Growth vs decay",
+      "Linear vs exponential functions",
+      "Inputs → outputs",
+      "Feedback loops (positive & negative)"
+    ]
+  },
+  "Biology": {
+    "Mathematical Reasoning & Complexity": [
+      "Best / worst / average cases",
+      "Growth rates",
+      "Big-O notation",
+      "Step counting",
+      "Correctness (why it always works)"
+    ],
+    "Energy & Metabolism": [
+      "Enzymes & reaction rates",
+      "ATP as energy currency",
+      "Metabolism (anabolism vs catabolism)",
+      "Thermodynamics in living systems"
+    ],
+    "DNA, Genes & Information": [
+      "DNA → RNA → Protein (central dogma)",
+      "Regulation (genes on/off)",
+      "Genes vs gene expression",
+      "Mutations"
+    ],
+    "Competition, Cooperation & Symbiosis": [
+      "Cooperation",
+      "Parasites, mutualism, commensalism",
+      "Competition for resources"
+    ],
+    "Death, Aging & Entropy": [
+      "Aging as accumulated entropy",
+      "Trade-offs between repair and reproduction",
+      "Cellular damage"
+    ],
+    "Evolution by Natural Selection": [
+      "Selection",
+      "Variation",
+      "Trade-offs (nothing is optimized for everything)",
+      "Fitness & adaptation",
+      "Heredity"
+    ],
+    "Cells as the Unit of Life": [
+      "Prokaryotes vs eukaryotes",
+      "Metabolism (energy processing)",
+      "Cell structure (membranes, nucleus, organelles)",
+      "Homeostasis"
+    ],
+    "Reproduction & Life Cycles": [
+      "Meiosis vs mitosis",
+      "Trade-offs between survival and reproduction",
+      "Development",
+      "Sexual vs asexual reproduction"
+    ],
+    "Structure ↔ Function": [
+      "Proteins shape behavior",
+      "Constraints imposed by physics",
+      "Anatomy reflects use"
+    ],
+    "Systems & Feedback Loops": [
+      "Positive feedback (runaway effects)",
+      "Negative feedback (stability)",
+      "Regulation vs collapse"
+    ],
+    "Environment & Constraints": [
+      "Limiting factors",
+      "Adaptation to constraints",
+      "Ecological niches"
+    ]
+  },
+  "Psychology": {
+    "Heuristics & Mental Shortcuts": [
+      "Fast vs slow thinking",
+      "Satisficing vs optimizing",
+      "Pattern recognition",
+      "Rules of thumb"
+    ],
+    "Social Psychology": [
+      "Conformity",
+      "Authority & hierarchy",
+      "In-group vs out-group",
+      "Social proof"
+    ],
+    "Self-Deception & Rationalization": [
+      "Motivated reasoning",
+      "Blind spots",
+      "Rationalization"
+    ],
+    "Incentives & Motivation": [
+      "Pleasure vs pain avoidance",
+      "Short-term vs long-term incentives",
+      "Intrinsic vs extrinsic motivation",
+      "Status, power, security, meaning"
+    ],
+    "Conditioning & Learning": [
+      "Classical conditioning",
+      "Operant conditioning",
+      "Reward schedules",
+      "Habit loops"
+    ],
+    "Emotion & Decision-Making": [
+      "Emotion precedes logic",
+      "Fear, desire, shame, pride",
+      "Emotional regulation vs suppression"
+    ],
+    "Cognitive Biases": [
+      "Availability bias",
+      "Loss aversion",
+      "Overconfidence",
+      "Confirmation bias",
+      "Anchoring"
+    ],
+    "Attention & Focus": [
+      "Attention as a scarce resource",
+      "Dopamine loops",
+      "Distraction economics"
+    ],
+    "Personality Differences": [
+      "Temperament differences",
+      "Risk tolerance",
+      "Introversion vs extraversion (light understanding)"
+    ],
+    "Stress, Fear & Survival Mode": [
+      "Fight / flight / freeze",
+      "Stress narrowing cognition",
+      "Scarcity mindset"
+    ],
+    "Identity & Ego": [
+      "Identity attachment",
+      "Self-image maintenance",
+      "Ego protection",
+      "Cognitive dissonance"
+    ],
+    "Perception & Reality Construction": [
+      "Narrative construction",
+      "Framing effects",
+      "Narrative construction"
+    ]
+  }
+}

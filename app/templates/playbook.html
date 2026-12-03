@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Playbook — Learning Lab{% endblock %}
+
+{% block content %}
+<div x-data="{ tab: 'rules' }" style="display: flex; flex-direction: column; gap: 18px;">
+    <div>
+        <p class="font-label" style="font-size: 10px; color: var(--bone-dim); margin: 0 0 4px;">YOUR PLAYBOOK</p>
+        <h1 class="font-display" style="font-size: 38px; color: var(--bone); margin: 0; line-height: 1; text-shadow: 0 2px 5px rgba(0,0,0,0.40);">Rules &amp; Challenges</h1>
+        <p style="font-size: 13px; color: var(--bone-dim); margin: 8px 0 0;">{{ total_cards }} rule{{ 's' if total_cards != 1 }} · {{ total_challenges }} challenge{{ 's' if total_challenges != 1 }}</p>
+    </div>
+
+    <!-- Tab switcher -->
+    <div style="display: flex; gap: 4px; padding: 4px; background: rgba(0,0,0,0.5); border: 2px solid var(--abyss);">
+        <button @click="tab = 'rules'"
+                :class="tab === 'rules' ? 'tab-active' : ''"
+                class="font-label playbook-tab"
+                style="flex: 1; padding: 10px; font-size: 11px; background: transparent; border: 0; color: var(--bone-dim); cursor: pointer;">
+            Rules
+        </button>
+        <button @click="tab = 'challenges'"
+                :class="tab === 'challenges' ? 'tab-active' : ''"
+                class="font-label playbook-tab"
+                style="flex: 1; padding: 10px; font-size: 11px; background: transparent; border: 0; color: var(--bone-dim); cursor: pointer;">
+            Challenges
+        </button>
+    </div>
+
+    <!-- Rules tab -->
+    <div x-show="tab === 'rules'" style="display: flex; flex-direction: column; gap: 18px;">
+        {% if grouped %}
+            {% for disc_name, group in grouped.items() %}
+            <div>
+                <div class="section-title" style="margin-bottom: 10px;">
+                    <span>{{ group.discipline.icon_emoji }} {{ disc_name }}</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    {% for card in group.cards %}
+                    <div class="bevel" style="padding: 14px;">
+                        <p class="font-pixel" style="font-size: 10px; color: var(--gold); margin: 0 0 6px; text-shadow: 0 1px 3px rgba(0,0,0,0.40);">{{ card.concept_name | upper }}</p>
+                        <p style="font-size: 14px; color: var(--bone); margin: 0; line-height: 1.55;">{{ card.rule_text }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div style="text-align: center; padding: 40px 0;">
+            {{ icons.icon('book', size=64, tone='crystal') }}
+            <h2 class="font-display" style="font-size: 22px; color: var(--bone); margin: 12px 0 4px;">No playbook cards yet</h2>
+            <p style="font-size: 13px; color: var(--bone-dim); margin: 0;">Complete sessions with 70%+ scores to start building your playbook.</p>
+            <a href="/browse" class="btn btn-primary" style="margin-top: 18px;">Start Learning</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Challenges tab -->
+    <div x-show="tab === 'challenges'" x-cloak style="display: flex; flex-direction: column; gap: 18px;">
+        {% if challenges_grouped %}
+            {% for disc_name, group in challenges_grouped.items() %}
+            <div>
+                <div class="section-title" style="margin-bottom: 10px;">
+                    <span>{{ group.discipline.icon_emoji }} {{ disc_name }}</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    {% for item in group.challenges %}
+                    <div class="bevel{% if not item.completed %} bevel-jungle{% endif %}" style="padding: 14px;">
+                        <div style="display: flex; align-items: flex-start; gap: 12px;">
+                            <div style="width: 22px; height: 22px; border: 2px solid {% if item.completed %}var(--gold-dk){% else %}var(--moss){% endif %}; background: {% if item.completed %}var(--gold){% else %}var(--shadow){% endif %}; box-shadow: inset 1px 1px 0 rgba(255,255,255,0.25); flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+                                {% if item.completed %}<span style="color: #2a1500; font-size: 13px; font-weight: 700;">✓</span>{% endif %}
+                            </div>
+                            <div style="min-width: 0; flex: 1;">
+                                <p class="font-pixel" style="font-size: 10px; color: {% if item.completed %}var(--gold){% else %}var(--moss-2){% endif %}; margin: 0 0 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.40);">{{ item.concept_name | upper }}</p>
+                                <p style="font-size: 14px; color: var(--bone); margin: 0; line-height: 1.5;">{{ item.challenge_text }}</p>
+                                {% if item.created_at %}
+                                <p class="font-label" style="font-size: 9px; color: var(--bone-dim); margin: 8px 0 0;">{{ item.created_at.strftime('%b %d, %Y') | upper }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div style="text-align: center; padding: 40px 0;">
+            {{ icons.icon('scroll', size=64, tone='jungle') }}
+            <h2 class="font-display" style="font-size: 22px; color: var(--bone); margin: 12px 0 4px;">No challenges yet</h2>
+            <p style="font-size: 13px; color: var(--bone-dim); margin: 0;">Complete learning sessions to receive action challenges.</p>
+            <a href="/browse" class="btn btn-primary" style="margin-top: 18px;">Start Learning</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+.playbook-tab.tab-active {
+    background: linear-gradient(180deg, var(--gold) 0%, #b87b0c 100%) !important;
+    color: #2a1500 !important;
+    border: 1px solid #6a3a00;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.3), inset -1px -1px 0 rgba(0,0,0,0.4);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.2);
+}
+</style>
+{% endblock %}
